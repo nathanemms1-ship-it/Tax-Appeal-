@@ -55,7 +55,7 @@ t('a district with only a pattern gets no invented date', !/Last year/.test(S.re
 const NOW = new Date('2027-02-10T00:00:00Z');
 const mk = (cadId, county) => txPresaleOrder({ packet: txPacket({}, 2026), taxYear: 2027, screenYear: 2026, cadId, accountNumber: 'A1', county, owner: TX_OWNER, protestOwner: { firstName: 'Jane', lastName: 'Doe' } });
 // INJECTION: drop the canReserve check -> FAILS (money taken where no data comes in time).
-t('no reservation is sold where the district published nothing before the deadline last year', txPresaleSellability(mk(61, 'Denton'), { now: NOW }).reason === 'no_season_data' && txPresaleSellability(mk(227, 'Travis'), { now: NOW }).waitlist === true);
+t('no reservation is sold where the district published nothing before the deadline last year', txPresaleSellability(mk(61, 'Denton'), { now: NOW }).reason === 'no_season_data' && txPresaleSellability(mk(71, 'El Paso'), { now: NOW }).waitlist === true && txPresaleSellability(mk(227, 'Travis'), { now: NOW }).waitlist !== true);
 const harris = mk(101, 'Harris');
 t('a reserve district with a confirmed address takes a reservation (Harris)', txPresaleSellability(harris, { now: NOW }).ok === true);
 // INJECTION: drop the cut-off check -> FAILS.

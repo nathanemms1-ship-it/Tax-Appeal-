@@ -77,22 +77,24 @@
       },
       "notes": "Best-documented large district, and the ONLY one publishing raw EARS. Its public posting of EARS is the precedent cited in our request to the Comptroller. Also publishes JSON, which is the cheapest possible parser validation target. RE-READ 17 Sept 2026: the page carries THREE files this entry did not have - the 2026 EARS submission (26 Aug), a 2026 SUPPLEMENTAL roll export (Supp 334) and a supplemental JSON (Supp 2, 29 Aug). LOAD THE CERTIFIED SUPP 0, NOT THE SUPPLEMENT: the certified roll is the legal snapshot the protest is against, and El Paso taught the same lesson in reverse - its header reads \"As of Supplement\" and is fresher than the July certification, so the two districts are NOT directly comparable without saying which snapshot each came from. Layout is 8.0.33, already in VALIDATED_EXPORT_VERSIONS via Tarrant, and load.mjs selects residential by stateCategory()==='A' rather than a per-district class list - so this district should need NO new code. NOT REACHABLE from the agent sandbox: traviscad.org is denied at the egress gateway in both the cloud container and the device VM (403 on CONNECT), so the zip has to be downloaded on the Mac. UPDATE 3 Oct 2026: traviscad.org now answers from the device VM, and the certified Supp 0 (557,228,168 bytes, sha256 62d0d1cd22b03f31db8d3986160eb181c5d00044df98a303fce9e17a44e9aa02) was downloaded there. LOADED 3 Oct 2026. Two things were new: (1) the zip uses the LEGACY SHORT MEMBER NAMES - PROP.TXT, IMP_DET.TXT, LAND_DET.TXT, APPR_HDR.TXT - with the identical 8.0.0.33 record lengths (9922/622/199), handled by LEGACY_MEMBER in load.mjs; (2) the dwelling is coded by storey (1ST 1st Floor, 2ND 2nd Floor, 3RD, 1/2 Half Floor), which no pattern matched, while 095 HVAC RESIDENTIAL matched RESID and was the only living area - fixed in lib/tx/pacs.js. situs_city is blank on ~44% of rows (28,134 of a 50,000-row sample carried one); situs_zip is populated on every residential row sampled.",
       "in_season": {
-        "checked_at": "2026-10-19",
-        "published_2026_before_deadline": "unknown",
-        "file": null,
-        "url": null,
-        "first_seen_2026": null,
-        "carries_neighborhood": "unknown",
-        "carries_state_class": "unknown",
+        "checked_at": "2026-11-07",
+        "published_2026_before_deadline": "yes",
+        "file": "2026 Preliminary Appraisal Export Supp 0_04292026.zip (PACS legacy export; taken off the page after certification)",
+        "url": "https://traviscad.org/wp-content/largefiles/2026%20Preliminary%20Appraisal%20Export%20Supp%200_04292026.zip",
+        "first_seen_2026": "2026-04-29",
+        "carries_neighborhood": "expected (same PACS appraisal export as the certified file we load)",
+        "carries_state_class": "expected (same PACS appraisal export as the certified file we load)",
         "certified_2026_seen": "2026-07-18",
-        "pattern_2025": null,
-        "access": "unknown",
+        "pattern_2025": "2025 Preliminary Appraisal Export Supp 0_04172025.zip, refreshed 05232025 (Wayback 3 and 25 May 2025)",
+        "access": "free direct",
         "load_with": null,
         "evidence": [
           "https://traviscad.org/publicinformation/",
-          "https://traviscad.org/wp-content/largefiles/2026%20Certified%20Appraisal%20Export%20Supp%200_07182026.zip"
+          "https://traviscad.org/wp-content/largefiles/2026%20Certified%20Appraisal%20Export%20Supp%200_07182026.zip",
+          "http://web.archive.org/web/20260508105558/https://traviscad.org/publicinformation",
+          "http://web.archive.org/web/20250503062640/https://traviscad.org/publicinformation"
         ],
-        "notes": "traviscad.org returned 403 to every request from this sandbox (page, largefiles index, wp-json) and the Wayback Machine was unreachable, so nothing could be checked live. The district record (page re-read 17 Sept 2026) lists only certified Supp 0 (07/18/2026), supplemental exports and EARS, with no preliminary export. That fits the brief's 'no', but it is not confirmed for April-May 2026."
+        "notes": "7 Nov 2026: the Wayback Machine (unreachable on 19 Oct) shows the public information page listing \"2026 Preliminary Appraisal Export Supp 0_04292026.zip\" and a Special (JSON) export of the same date on 8 and 23 May 2026, and the 2025 equivalents dated 17 Apr and 23 May 2025. TCAD removes the preliminary links once the certified roll posts, which is why the live page shows none."
       }
     },
     {
@@ -231,13 +233,13 @@
       "notes": "Best-structured offering in the state: full export, JSON, a simplified one-row-per-account file, and GIS parcels with appraisal attributes already joined. Terms state the data is 'considered in the public domain and is distributed without warranty of any kind'. Full export unzips to ~6.8 GB. LOADED 3 Oct 2026 from the certified export (200,873,408 bytes, sha256 2ec31d46e01cb54fa80c2993bf804900b06e9799490c7aeeabaf094e101e1b07), layout 8.0.0.33, standard member names, no code changes. 129,391 residential rows. Single-family class is A (not A1), same as Tarrant - pass --class=A to sellable.mjs. situs_zip is filled on only ~38% of homes; situs_city on ~91%. 45.6% capped either way, the highest of any loaded district, but neighbourhood dispersion 17.5 is also the highest, and the measured median reduction (11.1%) is the largest in the state.",
       "loaded": true,
       "in_season": {
-        "checked_at": "2026-10-19",
-        "published_2026_before_deadline": "unknown",
-        "file": null,
+        "checked_at": "2026-11-07",
+        "published_2026_before_deadline": "yes",
+        "file": "cameron-2026-preliminary-appraisal-export-20260429.zip (also cameron-2026-GCC-preliminary-export-20260423.zip)",
         "url": null,
-        "first_seen_2026": null,
-        "carries_neighborhood": "unknown",
-        "carries_state_class": "unknown",
+        "first_seen_2026": "2026-04-29",
+        "carries_neighborhood": "expected (PACS appraisal export)",
+        "carries_state_class": "expected (PACS appraisal export)",
         "certified_2026_seen": "2026-07-23",
         "pattern_2025": "Prodigy Reports list shows a 2025 Preliminary Totals PDF dated 30 Apr 2025 (and 24 Jun 2025); no bulk preliminary export found for 2025.",
         "access": "free direct",
@@ -248,7 +250,7 @@
           "https://www.cameroncad.org/cad/exports/GIS/parcels_public.zip",
           "http://web.archive.org/web/20260516172914/https://www.cameroncad.org/Pages/Data"
         ],
-        "notes": "The data page today lists only the 2026 certified exports (23/29 Jul) and a GIS parcel export, and the 2026 data in Prodigy Reports is totals PDFs only (prelim totals 28 Apr 2026). Lead: parcels_public.zip (last-modified 2026-09-17) is a rolling file whose DBF already has pYear 2027 plus stateCd and class, but no neighborhood code. If it was refreshed in April 2026 it would have carried 2026 working values, but that is not shown. A Wayback snapshot from 16 May 2026 exists but web.archive.org is unreachable from here, so a human should open it."
+        "notes": "7 Nov 2026: the Wayback snapshot of the data page on 16 May 2026 lists cameron-2026-preliminary-appraisal-export-20260429.zip and cameron-2026-GCC-preliminary-export-20260423.zip. Both were gone from the live page by October. Earlier note (19 Oct): parcels_public.zip lead no longer needed."
       }
     },
     {
