@@ -942,6 +942,79 @@ function GuaranteeReview({ password }) {
   );
 }
 
+/**
+ * TEXAS HAND LOOKUPS (9 Nov 2026, lib/tx/manualLookup.js). Reservations in
+ * districts with no early bulk file: once notices are out, type this year's
+ * market and appraised value for each home from the district's own property
+ * search. A home entered once counts for every order that uses it. The nightly
+ * pass finishes an order when its list is complete. pages/api/admin-lookups.js.
+ */
+function LookupQueue({ password }) {
+  const [orders, setOrders] = useState(null);
+  const [msg, setMsg] = useState('');
+  const [vals, setVals] = useState({});
+  const call = (body) => fetch('/api/admin-lookups', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password, ...body }) }).then((r) => r.json());
+  const load = () => call({}).then((j) => { if (j.error) setMsg(`Error: ${j.error}`); setOrders(j.orders || []); }).catch(() => setMsg('Could not load lookups'));
+  useEffect(() => { if (password) load(); }, [password]);
+  const key = (o, h) => `${o.cadId}:${h.account}`;
+  const digits = (v) => String(v || '').replace(/[^0-9]/g, '');
+  const save = async (o, h, notFound = false, confirmIt = false) => {
+    const v = vals[key(o, h)] || {};
+    const body = { cadId: o.cadId, taxYear: o.taxYear, account: h.account, notFound, marketValue: digits(v.m), appraisedValue: digits(v.a), confirm: confirmIt };
+    const j = await call(body);
+    if (j.needsConfirm) { if (confirm(`${j.warnings.join('\n')}\n\nSave anyway?`)) return save(o, h, notFound, true); return; }
+    setMsg(j.error ? `Error (${h.account}): ${j.error}` : `Saved ${h.account}`);
+    if (!j.error) load();
+  };
+  if (!orders || orders.length === 0) return null;
+  const money = (n) => (n == null ? '—' : `$${Number(n).toLocaleString('en-US')}`);
+  return (
+    <div style={{ background: C.white, border: `1.5px solid ${C.border}`, borderRadius: 12, overflow: "hidden", marginBottom: 28 }}>
+      <div style={{ padding: "16px 20px", borderBottom: `1.5px solid ${C.border}`, fontFamily: "'DM Serif Display', serif", fontSize: 17, color: C.darkNavy }}>
+        Texas lookups ({orders.reduce((a, o) => a + o.progress.pending, 0)} homes to look up, {orders.length} reservations)
+      </div>
+      <div style={{ padding: "8px 20px", fontSize: 12, color: C.mutedGray }}>
+        Search each account number on the district's site and copy this year's <b>market</b> and <b>appraised</b> value (appraised is after the homestead cap). Values usually appear once notices go out, mid-April. Mark a home not found if it has been split, renumbered or removed.
+      </div>
+      {msg && <div style={{ padding: "8px 20px", fontSize: 12, color: C.mutedGray }}>{msg}</div>}
+      {orders.map((o) => (
+        <div key={o.id} style={{ borderTop: `1.5px solid ${C.border}` }}>
+          <div style={{ padding: "10px 20px", background: C.bg, fontSize: 13 }}>
+            <b>{o.county} County</b> &middot; {o.customer} &middot; {o.taxYear} &middot; cut-off {o.cutoff || '?'} &middot; {o.progress.entered} entered, {o.progress.notFound} not found, {o.progress.pending} to go
+            {o.progress.complete ? ' · complete, finishes tonight' : o.progress.stuck ? ' · STUCK: too few comps found, refund or re-pick' : ''}
+            {o.searchUrl && <> &middot; <a href={o.searchUrl} target="_blank" rel="noopener noreferrer">district property search</a></>}
+          </div>
+          <table>
+            <thead><tr><th>Home</th><th>Account</th><th>Last year</th><th>{o.taxYear} market</th><th>{o.taxYear} appraised</th><th></th></tr></thead>
+            <tbody>
+              {o.homes.map((h) => (
+                <tr key={h.account} style={h.status !== 'pending' ? { opacity: 0.55 } : null}>
+                  <td>{h.role === 'subject' ? <b>Customer's home</b> : 'Comp'}<br /><span style={{ fontSize: 11, color: C.mutedGray }}>{h.address || '—'}</span></td>
+                  <td style={{ fontFamily: 'monospace', fontSize: 12 }}>{h.account}</td>
+                  <td style={{ fontSize: 11 }}>{money(h.last?.marketValue)} mkt<br />{money(h.last?.appraisedValue)} appr<br />{h.last?.livingArea ? `${h.last.livingArea} sq ft` : ''}{h.last?.yearBuilt ? ` · ${h.last.yearBuilt}` : ''}</td>
+                  {h.status === 'pending' ? (
+                    <>
+                      <td><input style={{ width: 110 }} inputMode="numeric" value={vals[key(o, h)]?.m || ''} onChange={(e) => setVals((x) => ({ ...x, [key(o, h)]: { ...(x[key(o, h)] || {}), m: e.target.value } }))} /></td>
+                      <td><input style={{ width: 110 }} inputMode="numeric" value={vals[key(o, h)]?.a || ''} onChange={(e) => setVals((x) => ({ ...x, [key(o, h)]: { ...(x[key(o, h)] || {}), a: e.target.value } }))} /></td>
+                      <td style={{ whiteSpace: "nowrap" }}><button onClick={() => save(o, h)}>Save</button>{' '}<button onClick={() => { if (confirm('Mark this home as not found on the district site?')) save(o, h, true); }}>Not found</button></td>
+                    </>
+                  ) : (
+                    <>
+                      <td>{h.status === 'not_found' ? 'not found' : money(h.entry?.marketValue)}</td>
+                      <td>{h.status === 'not_found' ? '' : money(h.entry?.appraisedValue)}</td>
+                      <td><button onClick={() => { setVals((x) => ({ ...x, [key(o, h)]: { m: h.entry?.marketValue ?? '', a: h.entry?.appraisedValue ?? '' } })); setOrders((os) => os.map((oo) => (oo.id !== o.id ? oo : { ...oo, homes: oo.homes.map((hh) => (hh.account === h.account ? { ...hh, status: 'pending' } : hh)) }))); }}>Edit</button></td>
+                    </>
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function Admin() {
   const [password, setPassword] = useState('');
   const [authenticated, setAuthenticated] = useState(false);
@@ -1328,6 +1401,7 @@ export default function Admin() {
           </div>
 
           <GuaranteeReview password={password} />
+          <LookupQueue password={password} />
 
           {/* Kits waiting to be sent */}
           <div style={{ background: C.white, border: `1.5px solid ${C.border}`, borderRadius: 12, overflow: "hidden", marginBottom: 28 }}>

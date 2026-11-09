@@ -18,8 +18,10 @@ import { KIT_STATUS, KIT_ROW_COLUMNS } from '../../../lib/kit/dispatchKit';
 import { noticeUrl, trimUrl } from '../../../lib/kit/noticeLink';
 import { processFlPresale, flRollPlan, flTrimAskEmail } from '../../../lib/kit/flPresale';
 import { flPresaleRunDeps, rollChecker } from '../../../lib/kit/flPresaleRun';
-import { processTxPresale, processTxCutoff } from '../../../lib/kit/txPresale';
-import { dataCutoff } from '../../../lib/tx/inSeason.js';
+import { processTxPresale, processTxCutoff, processTxLookup } from '../../../lib/kit/txPresale';
+import { lookupProgress } from '../../../lib/tx/manualLookup.js';
+import { loadEntries } from '../../../lib/tx/manualLookupStore';
+import { dataCutoff, isLookupDistrict } from '../../../lib/tx/inSeason.js';
 import { presaleDeps } from '../../../lib/kit/presaleDeps';
 import { getAppealAddress, isMailable } from '../../../lib/appealAddresses';
 import { findComps } from '../../../lib/tx/comps';
@@ -114,8 +116,34 @@ async function txRollPass(supabase, now) {
   let processed = 0; let lateAlerts = 0; let cutoffRefunds = 0;
   for (const row of rows || []) {
     const k = row.kit_order || {};
-    const plan = txRollPlan(row, k.presale ? await rollLoaded(k.cadId, k.taxYear) : false, now);
-    if (plan === 'process') {
+    const loadedRoll = k.presale ? await rollLoaded(k.cadId, k.taxYear) : false;
+    // A 'lookup' district (lib/tx/manualLookup.js): ready when staff have typed
+    // this year's values. A loaded file, if the district ever publishes one, wins.
+    let lookup = null;
+    if (k.presale && !loadedRoll && isLookupDistrict(k.cadId) && k.lookup?.accounts?.length) {
+      const entries = await loadEntries(supabase, k.cadId, k.taxYear, k.lookup.accounts.map((x) => x.account));
+      lookup = { entries, progress: lookupProgress(k.lookup.accounts, entries) };
+    }
+    const plan = txRollPlan(row, loadedRoll || !!lookup?.progress.complete, now);
+    if (plan === 'process' && lookup) {
+      try {
+        await processTxLookup(row, {
+          entries: lookup.entries,
+          loadLastYearRows: async (cad, accounts, year) => {
+            const { data, error: e } = await supabase.from('tx_parcels').select('*').eq('cad_id', cad).eq('tax_year', year).in('account_number', accounts);
+            if (e) throw new Error(e.message);
+            return data || [];
+          },
+          findComps,
+          buildProtest,
+          ...presaleDeps(row, { supabase, alertOps }),
+          now,
+        });
+        processed++;
+      } catch (e) {
+        await alertOps('TX lookup pre-sale pass threw', `order=${row.id}\n${e?.message}`, { force: true });
+      }
+    } else if (plan === 'process') {
       try {
         await processTxPresale(row, {
           loadParcel: async (cad, account, year) => {
@@ -141,7 +169,10 @@ async function txRollPass(supabase, now) {
         await alertOps('TX pre-sale cut-off threw', `order=${row.id}\n${e?.message}`, { force: true });
       }
     } else if (plan === 'late_alert') {
-      await alertOps('TX pre-sale: district roll not loaded yet', `order=${row.id} cad=${k.cadId} ${k.property?.county || ''} year=${k.taxYear}\nLoad this district's ${k.taxYear} roll, or refund.`, { force: true });
+      await alertOps(lookup ? 'TX pre-sale: homes still to look up' : 'TX pre-sale: district roll not loaded yet',
+        lookup
+          ? `order=${row.id} cad=${k.cadId} ${k.property?.county || ''} year=${k.taxYear}\n${lookup.progress.pending} of ${lookup.progress.total} homes still to look up${lookup.progress.stuck ? ' (all done but too few comps found: re-pick or refund)' : ''}. /admin -> Lookups.`
+          : `order=${row.id} cad=${k.cadId} ${k.property?.county || ''} year=${k.taxYear}\nLoad this district's ${k.taxYear} roll, or refund.`, { force: true });
       await supabase.from('orders').update({ kit_order: { ...k, rollLateAlertAt: now.toISOString() } }).eq('id', row.id).eq('dispute_status', KIT_STATUS.AWAITING_NOTICE);
       lateAlerts++;
     }

@@ -136,7 +136,8 @@
           "https://export.epcad.org/datasets/2026_EPCAD_Certified_Totals.pdf",
           "https://archive.org/wayback/available?url=epcad.org/OpenGovernment&timestamp=20260415"
         ],
-        "notes": "epcad.org and every zip on export.epcad.org return a Cloudflare 'Just a moment' challenge (403) to non-browser fetches, including names that don't exist, so I couldn't read file names or dates. Only PDFs come through: the 2026 Certified Totals PDF was last-modified 2026-08-13. The nearest Wayback snapshot of the data page is 16 Feb 2026, none from Apr-May, and web.archive.org itself is unreachable from here. Needs a human in a browser."
+        "notes": "epcad.org and every zip on export.epcad.org return a Cloudflare 'Just a moment' challenge (403) to non-browser fetches, including names that don't exist, so I couldn't read file names or dates. Only PDFs come through: the 2026 Certified Totals PDF was last-modified 2026-08-13. The nearest Wayback snapshot of the data page is 16 Feb 2026, none from Apr-May, and web.archive.org itself is unreachable from here. Needs a human in a browser.",
+        "manual_lookup": true
       }
     },
     {
@@ -172,7 +173,8 @@
           "https://nuecescad.net/downloads-reports/",
           "https://nuecescad.net/wp-content/uploads/2026/10/Certified-Public-Export-2026.zip"
         ],
-        "notes": "The page keeps historical preliminary exports, so a missing 2026 one points to none being published. The 2021 preliminary export was dated July in any case. The certified 2026 file was first seen at /2026/08/ and re-posted at /2026/10/."
+        "notes": "The page keeps historical preliminary exports, so a missing 2026 one points to none being published. The 2021 preliminary export was dated July in any case. The certified 2026 file was first seen at /2026/08/ and re-posted at /2026/10/.",
+        "manual_lookup": true
       }
     },
     {
@@ -210,7 +212,8 @@
           "https://bellcad.org/data-portal/",
           "https://bellcad.org/wp-content/uploads/2019/06/BellCAD-Preliminary-20260716.rar"
         ],
-        "notes": "The page has a standing 'Preliminary Data as of file date' section (Excel and tab-delimited), but its current file is dated 2026-07-16 (Last-Modified 16 Jul 2026, 89 MB), which is too late. Bell overwrites files in a fixed /2019/06/ path, so any April–May version leaves no trace; Wayback was unreachable."
+        "notes": "The page has a standing 'Preliminary Data as of file date' section (Excel and tab-delimited), but its current file is dated 2026-07-16 (Last-Modified 16 Jul 2026, 89 MB), which is too late. Bell overwrites files in a fixed /2019/06/ path, so any April–May version leaves no trace; Wayback was unreachable.",
+        "manual_lookup": true
       }
     },
     {
@@ -291,7 +294,8 @@
           "https://hayscad.com/data-downloads/",
           "https://www.haysfreepress.com/article/26285,hays-county-appraisal-district-releases-2026-preliminary-appraised-values"
         ],
-        "notes": "The data page returns 403 behind a Cloudflare challenge to both curl and WebFetch, and Wayback was unreachable, so the page could not be checked. Notices were mailed about 2026-04-01, and the press release (15 Apr) mentions no bulk download. The certified Orion export is from 2026-07-18, per its filename."
+        "notes": "The data page returns 403 behind a Cloudflare challenge to both curl and WebFetch, and Wayback was unreachable, so the page could not be checked. Notices were mailed about 2026-04-01, and the press release (15 Apr) mentions no bulk download. The certified Orion export is from 2026-07-18, per its filename.",
+        "manual_lookup": true
       }
     },
     {
@@ -408,7 +412,8 @@
           "https://jcad.org/wp-content/uploads/2026/05/2026-PRELIM-TOTALS-AS-OF-2026-05-12.pdf",
           "https://jcad.org/wp-content/uploads/2026/06/JCAD-2026-Prelim-Totals-6-25.pdf"
         ],
-        "notes": "The 'Certified 7/20/2026' link still carries data-id=.../uploads/2026/05/2026-PRELIM-AS-OF-2026-05-12.zip, so a May preliminary export was published and later swapped out; it now returns 404. Data as of 12 May, uploaded in May 2026, but the exact upload day (before or after May 15) is unconfirmed. Neighborhood and class codes are likely, since it is the same PACS public export family, but were not verified."
+        "notes": "The 'Certified 7/20/2026' link still carries data-id=.../uploads/2026/05/2026-PRELIM-AS-OF-2026-05-12.zip, so a May preliminary export was published and later swapped out; it now returns 404. Data as of 12 May, uploaded in May 2026, but the exact upload day (before or after May 15) is unconfirmed. Neighborhood and class codes are likely, since it is the same PACS public export family, but were not verified.",
+        "manual_lookup": true
       }
     },
     {
@@ -534,7 +539,8 @@
           "https://taylor-cad.org/wp-json/wp/v2/media?search=export&per_page=40&after=2025-01-01T00:00:00&_fields=date,source_url",
           "https://taylor-cad.org/wp-json/wp/v2/media?search=roll&per_page=40&after=2025-01-01T00:00:00&_fields=date,source_url"
         ],
-        "notes": "Only certified (31 Jul 2026), adjusted certified and collection files are published; the earliest 2026 appraisal-data upload is an export layout file dated 4 Jun 2026. No preliminary file found."
+        "notes": "Only certified (31 Jul 2026), adjusted certified and collection files are published; the earliest 2026 appraisal-data upload is an export layout file dated 4 Jun 2026. No preliminary file found.",
+        "manual_lookup": true
       }
     },
     {
@@ -610,7 +616,8 @@
           "https://www.angelinacad.org/media-records/2026-06-26_001415_APPRAISAL_INFO.zip",
           "https://www.angelinacad.org/media-records/2025_PreliminaryRollExport.zip"
         ],
-        "notes": "In 2026 the only property-level preliminary export listed is dated June 26, after the May 15 deadline. The 2025 April export is still listed, so the district appears to have skipped or delayed it in 2026. The Wayback Machine was unreachable, so an April 2026 file that was later removed can't be ruled out."
+        "notes": "In 2026 the only property-level preliminary export listed is dated June 26, after the May 15 deadline. The 2025 April export is still listed, so the district appears to have skipped or delayed it in 2026. The Wayback Machine was unreachable, so an April 2026 file that was later removed can't be ruled out.",
+        "manual_lookup": true
       }
     },
     {
@@ -645,7 +652,8 @@
           "https://guadalupead.org/wp-json/wp/v2/media?search=roll&per_page=40&after=2025-01-01T00:00:00&_fields=date,source_url",
           "https://guadalupead.org/wp-content/uploads/2026/04/April-2026-For-Immediate-Release-Notice-Mailing.pdf"
         ],
-        "notes": "Only certified rolls and supplements (PACS) are published; media-library searches for prelim/export/notice/data show no 2026 preliminary file. Notices mailed April 2026 per press release."
+        "notes": "Only certified rolls and supplements (PACS) are published; media-library searches for prelim/export/notice/data show no 2026 preliminary file. Notices mailed April 2026 per press release.",
+        "manual_lookup": true
       }
     },
     {
@@ -717,7 +725,8 @@
           "https://victoriacad.org/downloads/",
           "https://victoriacad.org/wp-json/wp/v2/media?per_page=100&after=2025-01-01T00:00:00"
         ],
-        "notes": "The WordPress media library for 2025 to 2026 has no preliminary or notice export for real property, only certified rolls (July) and mineral notices. The certified roll is PACS."
+        "notes": "The WordPress media library for 2025 to 2026 has no preliminary or notice export for real property, only certified rolls (July) and mineral notices. The certified roll is PACS.",
+        "manual_lookup": true
       }
     },
     {
@@ -786,7 +795,8 @@
           "https://brazoriacad.org/wp-content/uploads/2026/05/2026-PRELIM-TOTALS-TIRZ.zip",
           "https://brazoriacad.org/wp-content/uploads/2026/05/Notices-05.26.2026.xlsx"
         ],
-        "notes": "The only preliminary roll file now in the share is 172 MB, created 2026-06-01, after May 15. The page says the link is refreshed 'as new notice exports are run' and is labelled 'as June 2026', so earlier versions may have existed but cannot be proven (Wayback was unreachable). Prelim TIRZ totals were posted 2026-05-06 and a 30 MB 'Notice Date' xlsx on 2026-05-26 (contents not checked). pCloud's public API gives the file dates without a login."
+        "notes": "The only preliminary roll file now in the share is 172 MB, created 2026-06-01, after May 15. The page says the link is refreshed 'as new notice exports are run' and is labelled 'as June 2026', so earlier versions may have existed but cannot be proven (Wayback was unreachable). Prelim TIRZ totals were posted 2026-05-06 and a 30 MB 'Notice Date' xlsx on 2026-05-26 (contents not checked). pCloud's public API gives the file dates without a login.",
+        "manual_lookup": true
       }
     },
     {
@@ -1037,7 +1047,8 @@
           "https://dentoncad.net/data/_uploaded/files/datafiles/2026/",
           "https://dentoncad.net/data/_uploaded/files/datafiles/2025/"
         ],
-        "notes": "The open Apache index shows the 2026/ folder created 2026-07-24. The only thing in it before then is AppraisalExportLayout (2026-02-17); the Certified* folders are dated 2026-07-27/29. No preliminary or notice export. The neighborhood/class answers describe the certified PACS export, not an in-season file."
+        "notes": "The open Apache index shows the 2026/ folder created 2026-07-24. The only thing in it before then is AppraisalExportLayout (2026-02-17); the Certified* folders are dated 2026-07-27/29. No preliminary or notice export. The neighborhood/class answers describe the certified PACS export, not an in-season file.",
+        "manual_lookup": true
       }
     },
     {
@@ -1116,7 +1127,8 @@
           "https://prod-container.trueprodigyapi.com/public/reportcategory/Preliminary%20Totals/search",
           "https://drive.google.com/file/d/1jdNqzlfEVDkSbWp2eva7S1U93rlDhZdo/view"
         ],
-        "notes": "The page says parcel data is 'exported monthly and joined to appraisal data'. The Drive file keeps one ID and is overwritten each time (current copy last-modified 2026-08-04), so I can't tell what it held in April 2026. data.csv has stateCd and market/appraised/cap values, but no neighborhood code and no tax-year column. For 2026 there are only Preliminary Totals PDFs (first 11 May 2026) and a Certified Totals PDF (29 Jul 2026). The 'Certified Exports' Dropbox link is the TYP mineral roll."
+        "notes": "The page says parcel data is 'exported monthly and joined to appraisal data'. The Drive file keeps one ID and is overwritten each time (current copy last-modified 2026-08-04), so I can't tell what it held in April 2026. data.csv has stateCd and market/appraised/cap values, but no neighborhood code and no tax-year column. For 2026 there are only Preliminary Totals PDFs (first 11 May 2026) and a Certified Totals PDF (29 Jul 2026). The 'Certified Exports' Dropbox link is the TYP mineral roll.",
+        "manual_lookup": true
       }
     },
     {
@@ -1295,7 +1307,8 @@
           "https://www.smithcad.org/downloads.html",
           "https://www.smithcad.org/data/2026/2026_Real_Property_Certifled_AppraisalRoll_cd.zip"
         ],
-        "notes": "Downloads page now lists only 2026 certified CSVs (Last-Modified 4 Aug 2026; header has NEIGHBORHOOD and USE CODE). No preliminary file listed; /data/ directory is 403 and the Wayback Machine was unreachable, so whether anything was posted in spring cannot be confirmed. tx_districts.json says 'GIS only / PIA request' - now outdated, certified data is free direct."
+        "notes": "Downloads page now lists only 2026 certified CSVs (Last-Modified 4 Aug 2026; header has NEIGHBORHOOD and USE CODE). No preliminary file listed; /data/ directory is 403 and the Wayback Machine was unreachable, so whether anything was posted in spring cannot be confirmed. tx_districts.json says 'GIS only / PIA request' - now outdated, certified data is free direct.",
+        "manual_lookup": true
       }
     },
     {
@@ -1549,7 +1562,8 @@
           "https://atascosacad.com/wp-json/wp/v2/media?per_page=100&after=2025-01-01T00:00:00",
           "https://atascosacad.com/wp-json/wp/v2/media?search=export"
         ],
-        "notes": "The only 2026 data file is the certified PACS export (2026-07-21). The media library shows no zip of any kind between January and July 2026."
+        "notes": "The only 2026 data file is the certified PACS export (2026-07-21). The media library shows no zip of any kind between January and July 2026.",
+        "manual_lookup": true
       }
     },
     {

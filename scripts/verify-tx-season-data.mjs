@@ -34,7 +34,9 @@ for (const d of researched) {
   const i = d.in_season;
   const before = i.published_2026_before_deadline === 'yes' || !!i.load_with;
   // INJECTION: mark a district that published nothing in time as 'reserve' -> FAILS.
-  const want = before && !row.tooLate ? 'reserve' : 'waitlist';
+  // 'lookup' (9 Nov 2026): no early file, but staff look this year's values up
+  // by hand (lib/tx/manualLookup.js). Only where we hold last year's roll.
+  const want = before && !row.tooLate ? 'reserve' : (i.manual_lookup === true && d.loaded ? 'lookup' : 'waitlist');
   if (row.tier !== want) mismatch.push(`${d.county}: ${row.tier}, research says ${want}`);
   if (row.tier === 'reserve' && row.lastYear !== (i.first_seen_2026 || null)) mismatch.push(`${d.county}: lastYear ${row.lastYear} vs ${i.first_seen_2026}`);
   if (row.tooLate && !(row.tooLate > `${row.tooLate.slice(0, 4)}-05-07`)) mismatch.push(`${d.county}: tooLate is not after the cut-off`);
@@ -55,7 +57,7 @@ t('a district with only a pattern gets no invented date', !/Last year/.test(S.re
 const NOW = new Date('2027-02-10T00:00:00Z');
 const mk = (cadId, county) => txPresaleOrder({ packet: txPacket({}, 2026), taxYear: 2027, screenYear: 2026, cadId, accountNumber: 'A1', county, owner: TX_OWNER, protestOwner: { firstName: 'Jane', lastName: 'Doe' } });
 // INJECTION: drop the canReserve check -> FAILS (money taken where no data comes in time).
-t('no reservation is sold where the district published nothing before the deadline last year', txPresaleSellability(mk(61, 'Denton'), { now: NOW }).reason === 'no_season_data' && txPresaleSellability(mk(71, 'El Paso'), { now: NOW }).waitlist === true && txPresaleSellability(mk(227, 'Travis'), { now: NOW }).waitlist !== true);
+t('no reservation is sold where the district published nothing before the deadline last year', txPresaleSellability(mk(84, 'Galveston'), { now: NOW }).reason === 'no_season_data' && txPresaleSellability(mk(84, 'Galveston'), { now: NOW }).waitlist === true && txPresaleSellability(mk(227, 'Travis'), { now: NOW }).waitlist !== true);
 const harris = mk(101, 'Harris');
 t('a reserve district with a confirmed address takes a reservation (Harris)', txPresaleSellability(harris, { now: NOW }).ok === true);
 // INJECTION: drop the cut-off check -> FAILS.

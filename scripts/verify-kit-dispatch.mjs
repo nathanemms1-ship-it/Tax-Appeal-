@@ -321,7 +321,9 @@ t('the pre-sale receipt promises the refund if the case no longer holds', /refun
   // "open" email also needs the roll, and a district that takes reservations.
   // INJECTION: drop the Texas coverage check in kitCountyOpen -> FAILS (Bexar told "open" with no roll).
   t('Texas, a county whose roll we do not hold is never "open", whatever its address', kitCountyOpen('TX', 'Bexar', { now: NOW, addressLookup: ok('TX') }).reason === 'not_covered');
-  t('Texas, a district whose data comes too late waits for its data, not this email', kitCountyOpen('TX', 'El Paso', { now: NOW, addressLookup: ok('TX') }).reason === 'no_season_data');
+  // 9 Nov 2026: El Paso publishes no early file, but staff look its values up by
+  // hand (lib/tx/manualLookup.js), so it takes reservations and gets this email.
+  t('Texas, a district finished by hand lookups is not held back for its data', kitCountyOpen('TX', 'El Paso', { now: NOW, addressLookup: ok('TX') }).reason !== 'no_season_data');
   t('the real address tables: a county still unconfirmed is not open', kitCountyOpen('GA', 'Hall', { now: NOW, taxYear: 2027 }).open === false && kitCountyOpen('TX', 'Wichita', { now: NOW }).open === false);
   t('Florida is not a kit state here', kitCountyOpen('FL', 'Broward').open === false);
   const cron = read('pages/api/cron/notify-waitlist.js');
