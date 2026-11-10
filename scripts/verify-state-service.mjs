@@ -294,8 +294,9 @@ for (const [rel, html] of docs) {
      sampled by its own groups: a reservation county must still sell, a county we
      do not serve must not. */
   {
-    const sells = ['harris-county-tx.html', 'dallas-county-tx.html', 'collin-county-tx.html'];
-    const waits = ['bexar-county-tx.html', 'anderson-county-tx.html', 'denton-county-tx.html', 'wichita-county-tx.html'];
+    // Denton (9 Nov 2026): a hand-lookup district (lib/tx/manualLookup.js), so it sells reservations now.
+    const sells = ['harris-county-tx.html', 'dallas-county-tx.html', 'collin-county-tx.html', 'denton-county-tx.html'];
+    const waits = ['bexar-county-tx.html', 'anderson-county-tx.html', 'wichita-county-tx.html'];
     for (const f of sells) {
       const html = read(join('counties', f));
       check(`counties/${f}: a reservation county carries its Offer`, pageLevelOfferCount(html) === 1);
