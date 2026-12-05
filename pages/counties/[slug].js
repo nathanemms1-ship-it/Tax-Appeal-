@@ -511,7 +511,7 @@ export default function CountyPage({ county, fl, contentRevised, note = null, tx
               )}
               {sells && !txPreOrder && (
                 <Link href="/apply" style={{ background: C.gold, color: C.navy, padding: "16px 36px", borderRadius: 8, fontSize: 16, fontWeight: 700, textDecoration: "none", fontFamily: "Arial,sans-serif" }}>
-                  {tx ? <>Reserve My {action} Kit — $89</> : <>File My {action} — $89 Flat</>}
+                  {tx ? <>Reserve My {action} Kit — $89</> : <>Get My {action} Kit — $89</>}
                 </Link>
               )}
               <a href="#how-it-works" style={{ background: "rgba(255,255,255,0.08)", color: C.white, padding: "16px 28px", borderRadius: 8, fontSize: 15, fontWeight: 500, textDecoration: "none", border: "1px solid rgba(255,255,255,0.2)", fontFamily: "Arial,sans-serif" }}>
