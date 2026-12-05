@@ -10,6 +10,7 @@
 import { useState } from 'react';
 import { SERVICE_PRICE_DOLLARS } from '../lib/pricing';
 import { C } from '../lib/theme';
+import { e2eToken } from '../lib/e2eClient';
 import { normalizePerkCode } from '../lib/partnerPerk';
 import PartnerCodeField from './PartnerCodeField';
 import FreeKitField from './FreeKitField';
@@ -125,6 +126,7 @@ export default function GaKitStep({ property, account, ownerMail, attribution = 
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...attribution,
+          e2eToken: e2eToken(),
           email: account.email, firstName: account.firstName, lastName: account.lastName,
           address: `${property.street}, ${property.city}, GA ${property.zip}`, county,
           parcelId: parcelId || quote.subject?.parcelId || '',

@@ -6,6 +6,7 @@ import { isFlCountySupported } from '../../lib/flVabAddresses';
 import { enforceRateLimit } from '../../lib/rateLimit';
 import { blockIfSalesPaused } from '../../lib/salesGate';
 import { getFilingWindowStatus } from '../../lib/filingWindows';
+import { e2ePass } from '../../lib/e2ePass';
 import { getSupabaseAdmin } from './supabase';
 import { normalizePerkCode, applyPerkToLineItems, RPC, PERK_AMOUNT_CENTS } from '../../lib/partnerPerk';
 import { Redis } from '@upstash/redis';
@@ -55,6 +56,8 @@ refCode,
 perkCode,
 // Next year's free kit (lib/kit/guarantee.js): optional; found by parcel without it.
 freeCode,
+// The end-to-end test buyer (lib/e2ePass.js): opens the season gate only.
+e2eToken,
 } = req.body;
 
   // Trimmed and length-capped before it can reach Stripe. See lib/attribution.js.
@@ -92,7 +95,9 @@ freeCode,
  * body, and refusing is the only safe answer on a route that charges a card.
  */
 const windowStatus = getFilingWindowStatus((stateCode || '').trim().toUpperCase(), county, { strict: true });
-if (!windowStatus || !windowStatus.canSell) {
+const isE2e = e2ePass({ token: e2eToken, email });
+if (isE2e) console.warn('[checkout] END-TO-END TEST BUYER: season gate skipped', { stateCode, county });
+if (!isE2e && (!windowStatus || !windowStatus.canSell)) {
   const sc = (stateCode || '').trim().toUpperCase();
   const where = county ? `${county} County` : (stateCode || 'that state');
   const isReceiptState = sc === 'FL';
@@ -468,6 +473,7 @@ mode: 'payment',
 customer_email: email,
 line_items: finalLineItems,
 metadata: {
+...(isE2e ? { e2e: 'true' } : {}),
 customerName: `${firstName} ${lastName}`,
 email,
 address,

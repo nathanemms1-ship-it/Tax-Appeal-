@@ -6,6 +6,7 @@
  *   { password, cadId, taxYear, account,
  *     marketValue, appraisedValue | notFound,
  *     confirm? }                                    save one home (warnings need confirm: true)
+ *   { password, finish: orderId }                   finish one complete order now instead of at the nightly run
  *
  * A saved home serves every reservation that compares against it. The nightly
  * pass (pages/api/cron/notice-reminder.js) finishes an order once its list is
@@ -18,6 +19,12 @@ import { isLookupDistrict, dataCutoff } from '../../lib/tx/inSeason.js';
 import { lookupProgress, validateEntry, LOOKUP } from '../../lib/tx/manualLookup.js';
 import { loadEntries, saveEntry } from '../../lib/tx/manualLookupStore';
 import { getCountyPortal } from '../../lib/countyPortals';
+import { processTxLookup } from '../../lib/kit/txPresale';
+import { presaleDeps } from '../../lib/kit/presaleDeps';
+import { findComps } from '../../lib/tx/comps';
+import { buildProtest } from '../../lib/tx/protest';
+import { alertOps } from '../../lib/alertOps';
+import { KIT_ROW_COLUMNS } from '../../lib/kit/dispatchKit';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
@@ -25,6 +32,31 @@ export default async function handler(req, res) {
   const supabase = getSupabaseAdmin();
   if (!supabase) return res.status(503).json({ error: 'Database unavailable' });
   const b = req.body || {};
+
+  // ── finish one order now (same code the nightly pass runs) ────────────────
+  if (b.finish) {
+    const { data: row, error } = await supabase.from('orders').select(`${KIT_ROW_COLUMNS}, stripe_session_id`).eq('id', String(b.finish)).maybeSingle();
+    if (error || !row) return res.status(404).json({ error: 'Order not found' });
+    const k = row.kit_order || {};
+    if (row.state_code !== 'TX' || k.presale !== true || !isLookupDistrict(k.cadId) || !k.lookup?.accounts?.length) return res.status(409).json({ error: 'Not a Texas lookup reservation.' });
+    try {
+      const entries = await loadEntries(supabase, k.cadId, k.taxYear, k.lookup.accounts.map((x) => x.account));
+      const r = await processTxLookup(row, {
+        entries,
+        loadLastYearRows: async (cad, accounts, year) => {
+          const { data, error: e } = await supabase.from('tx_parcels').select('*').eq('cad_id', cad).eq('tax_year', year).in('account_number', accounts);
+          if (e) throw new Error(e.message);
+          return data || [];
+        },
+        findComps, buildProtest,
+        ...presaleDeps(row, { supabase, alertOps }),
+        now: new Date(),
+      });
+      return res.status(200).json({ ok: true, result: r });
+    } catch (e) {
+      return res.status(500).json({ error: e.message });
+    }
+  }
 
   if (!b.account) {
     const { data: rows, error } = await supabase.from('orders').select('id, customer_name, dispute_status, payment_status, kit_order')
@@ -47,7 +79,7 @@ export default async function handler(req, res) {
       let cutoff = null;
       try { cutoff = dataCutoff(k.taxYear).toISOString().slice(0, 10); } catch { /* unsupported year */ }
       orders.push({
-        id: r.id, customer: r.customer_name, county: k.property?.county || null, cadId: k.cadId, taxYear: k.taxYear, screenYear: k.screenYear,
+        id: r.id, e2e: k.e2e === true, customer: r.customer_name, county: k.property?.county || null, cadId: k.cadId, taxYear: k.taxYear, screenYear: k.screenYear,
         cutoff, searchUrl: getCountyPortal('TX', k.property?.county)?.searchUrl || null,
         progress: lookupProgress(k.lookup.accounts, entries),
         homes: k.lookup.accounts.map((x) => {
@@ -73,7 +105,8 @@ export default async function handler(req, res) {
   if (!v.ok) return res.status(400).json({ error: v.errors.join(' ') });
   if (v.warnings.length && b.confirm !== true) return res.status(200).json({ needsConfirm: true, warnings: v.warnings });
   try {
-    const saved = await saveEntry(supabase, { cadId, taxYear, account, ...entry, enteredBy: 'admin' });
+    // Values typed for an end-to-end test order are marked, so they can be deleted afterwards.
+    const saved = await saveEntry(supabase, { cadId, taxYear, account, ...entry, enteredBy: b.e2e === true ? 'e2e' : 'admin' });
     return res.status(200).json({ ok: true, saved });
   } catch (e) {
     return res.status(500).json({ error: e.message });

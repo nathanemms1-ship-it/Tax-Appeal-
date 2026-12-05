@@ -13,6 +13,7 @@
  */
 import { useEffect, useState } from 'react';
 import { SERVICE_PRICE_DOLLARS } from '../lib/pricing';
+import { e2eToken } from '../lib/e2eClient';
 import { C } from '../lib/theme';
 import { normalizePerkCode } from '../lib/partnerPerk';
 import PartnerCodeField from './PartnerCodeField';
@@ -96,6 +97,7 @@ export default function TxKitCheckout({ review, property, account, ownerMail, at
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...attribution,
+          e2eToken: e2eToken(),
           email: account.email, firstName: account.firstName, lastName: account.lastName,
           address: review.situsAddress || '', county,
           parcelId: review.accountNumber || '',

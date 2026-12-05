@@ -10,6 +10,7 @@ import TxKitCheckout from '../components/TxKitCheckout';
 import ContactModal from '../components/ContactModal';
 import { isFlCountySupported, FL_COUNTY_NAMES } from '../lib/flVabAddresses';
 import { getFilingWindowStatus, windowBlocksEntry, walkthroughState } from '../lib/filingWindows';
+import { e2eActive } from '../lib/e2eClient';
 import { LOADED_COUNTY_NAMES, coveredCadFromName } from '../lib/tx/coverage';
 import { SERVING_FROM } from '../lib/stateService';
 import { resolveOwnerMailing } from '../lib/ownerMailing';
@@ -1624,7 +1625,8 @@ function StepProperty({ data, onChange, onNext, onBack, onUnsupportedState, onCl
       county picker exists precisely for this case.
     */
     const ws = getFilingWindowStatus(sc, countyName, { strict: true });
-    if (windowBlocksEntry(sc, countyName, ws)) { onClosedWindow(sc, ws); return; }
+    // The end-to-end test pass (lib/e2ePass.js) walks past the closed season; /api/checkout still decides.
+    if (!e2eActive() && windowBlocksEntry(sc, countyName, ws)) { onClosedWindow(sc, ws); return; }
     if (ws && ws.canPreOrder) { setErr(""); onNext(); return; }
     /*
       A BRANCH THAT CONSUMES A CLICK AND DRAWS NOTHING.

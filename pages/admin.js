@@ -960,7 +960,7 @@ function LookupQueue({ password }) {
   const digits = (v) => String(v || '').replace(/[^0-9]/g, '');
   const save = async (o, h, notFound = false, confirmIt = false) => {
     const v = vals[key(o, h)] || {};
-    const body = { cadId: o.cadId, taxYear: o.taxYear, account: h.account, notFound, marketValue: digits(v.m), appraisedValue: digits(v.a), confirm: confirmIt };
+    const body = { cadId: o.cadId, taxYear: o.taxYear, account: h.account, notFound, marketValue: digits(v.m), appraisedValue: digits(v.a), confirm: confirmIt, e2e: o.e2e === true };
     const j = await call(body);
     if (j.needsConfirm) { if (confirm(`${j.warnings.join('\n')}\n\nSave anyway?`)) return save(o, h, notFound, true); return; }
     setMsg(j.error ? `Error (${h.account}): ${j.error}` : `Saved ${h.account}`);
@@ -980,8 +980,9 @@ function LookupQueue({ password }) {
       {orders.map((o) => (
         <div key={o.id} style={{ borderTop: `1.5px solid ${C.border}` }}>
           <div style={{ padding: "10px 20px", background: C.bg, fontSize: 13 }}>
-            <b>{o.county} County</b> &middot; {o.customer} &middot; {o.taxYear} &middot; cut-off {o.cutoff || '?'} &middot; {o.progress.entered} entered, {o.progress.notFound} not found, {o.progress.pending} to go
+            {o.e2e && <b style={{ color: '#b45309' }}>TEST ORDER &middot; </b>}<b>{o.county} County</b> &middot; {o.customer} &middot; {o.taxYear} &middot; cut-off {o.cutoff || '?'} &middot; {o.progress.entered} entered, {o.progress.notFound} not found, {o.progress.pending} to go
             {o.progress.complete ? ' · complete, finishes tonight' : o.progress.stuck ? ' · STUCK: too few comps found, refund or re-pick' : ''}
+            {o.progress.complete && <> &middot; <button onClick={async () => { if (!confirm('Run the check on these values now? A case builds and mails the kit; no case refunds the customer.')) return; const j = await call({ finish: o.id }); setMsg(j.error ? `Error: ${j.error}` : `Finished ${o.id}: ${j.result?.status || ''} ${j.result?.reason || ''}`); load(); }}>Finish now</button></>}
             {o.searchUrl && <> &middot; <a href={o.searchUrl} target="_blank" rel="noopener noreferrer">district property search</a></>}
           </div>
           <table>
