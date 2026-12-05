@@ -29,8 +29,8 @@ const D = (s) => new Date(`${s}T12:00:00Z`);
 const code = (src) => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '').replace(/\{\/\*[\s\S]*?\*\/\}/g, '');
 
 // ── 1. THE RULE ─────────────────────────────────────────────────────────────
-t('Georgia: this year through its last filing day (15 July)', seasonYear('GA', D('2026-07-15')) === 2026);
-t('Georgia: next year from the day after', seasonYear('GA', D('2026-07-16')) === 2027 && seasonYear('GA', D('2026-10-18')) === 2027);
+t('Georgia: this year through its last filing day (15 Sept)', seasonYear('GA', D('2026-09-15')) === 2026);
+t('Georgia: next year from the day after (16 Sept)', seasonYear('GA', D('2026-09-16')) === 2027 && seasonYear('GA', D('2026-10-18')) === 2027);
 t('Florida: this year through 18 Sept, next year after', seasonYear('FL', D('2026-09-18')) === 2026 && seasonYear('FL', D('2026-09-19')) === 2027);
 t('Florida: in spring the season is this year\'s', seasonYear('FL', D('2027-03-01')) === 2027);
 t('Texas keeps its own derivation', seasonYear('TX', D('2026-10-18')) === 2027);
