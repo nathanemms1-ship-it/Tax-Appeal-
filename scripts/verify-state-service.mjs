@@ -253,7 +253,8 @@ for (const [rel, html] of docs) {
   // word: `File My <!-- -->Appeal<!-- --> — $89 Flat`. Matching the literal
   // string without them silently matches nothing, which is how a "no buy button"
   // assertion passes on a page that has one.
-  const BUY = /File My <!-- -->(Appeal|Protest)<!-- --> — \$89 Flat/;
+  // 5 Dec 2026: the GA/FL button reads "Get My Appeal Kit — $89" (kit model).
+  const BUY = /(File My <!-- -->(Appeal|Protest)<!-- --> — \$89 Flat|Get My <!-- -->(Appeal|Protest)<!-- --> Kit — \$89)/;
   const NAV_BUY = /Start My <!-- -->(Appeal|Protest)<!-- --> — \$89/;
 
   const groups = { AR: [], AL: [], FL: [], TX: [], GA: [] };
