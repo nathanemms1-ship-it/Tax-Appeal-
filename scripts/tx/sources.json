@@ -1353,14 +1353,15 @@
       "cad_name": "Lubbock Central Appraisal District",
       "site": "https://lubbockcad.org",
       "data_page": null,
-      "format": "unknown",
+      "format": "ORION",
       "access": "public_information_request",
       "confidence": "verified",
       "publishes_hearing_outcomes": true,
       "files": {
         "protest_db_2025": "https://lubbockcad.org/Portals/0/2025.xlsx"
       },
-      "notes": "No bulk roll, but DOES publish a protest hearing database xlsx per year."
+      "notes": "No bulk roll, but DOES publish a protest hearing database xlsx per year.",
+      "converted_note": "15 Dec 2026: the PIA reply is an Orion certified roll (2026_07_24 PropertyExport/EntityExport/ExemptionExport) plus a Property Data Export (Property, Segment, Land, Improvement, Owner, Sales). No new loader needed: scripts/tx/load-hays.mjs --cad 152 --name Lubbock --format LUBBOCK_ORION --orion \"2026 LCAD Certified Roll.zip\" --pde-property \"2026 LCAD Certified Property Data Export-Property.zip\" --pde-segment \"2026 LCAD Certified Property Data Export-Segment.zip\" converts it: 171,194 read, 98,341 residential written, 61,651 homesteads, 9.3% homestead-capped, 0.7% without living area. Account number is the QuickRefID (R100007), the form LCAD's own notices use. NOT YET IN tx_parcels."
     },
     {
       "county": "Smith",
