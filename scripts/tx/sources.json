@@ -1141,7 +1141,24 @@
       "access": "unknown",
       "confidence": "not_found",
       "files": {},
-      "checked_note": "Checked 3 Oct 2026: /data-downloads offers a weekly GIS parcels shapefile whose DBF carries only pid/map_name/county/tp_area - no values. Records request needed."
+      "checked_note": "Checked 3 Oct 2026: /data-downloads offers a weekly GIS parcels shapefile whose DBF carries only pid/map_name/county/tp_area - no values. Records request needed.",
+      "loaded": true,
+      "in_season": {
+        "checked_at": "2026-12-15",
+        "published_2026_before_deadline": "no",
+        "file": null,
+        "url": null,
+        "first_seen_2026": null,
+        "carries_neighborhood": "unknown",
+        "carries_state_class": "unknown",
+        "certified_2026_seen": null,
+        "pattern_2025": null,
+        "access": "public information request",
+        "load_with": null,
+        "evidence": [],
+        "notes": "McLennan PIA reply, Dec 2026: two exports, 'DATA EXPORT 6.9.26' (preliminary, 9 Jun 2026, after the May 15 deadline) and 'DATA EXPORT 7.29.26' (certified). The certified file is the one loaded. No public preliminary file found before the 2026 deadline; the earliest 2026 file we hold is dated 2026-06-09. Staff look this year's values up by hand from the district's property search.",
+        "manual_lookup": true
+      }
     },
     {
       "county": "Ellis",
@@ -1153,7 +1170,24 @@
       "access": "unknown",
       "confidence": "indexed",
       "files": {},
-      "checked_note": "Checked 3 Oct 2026: no data-downloads page on elliscad.com. Records request needed."
+      "checked_note": "Checked 3 Oct 2026: no data-downloads page on elliscad.com. Records request needed.",
+      "loaded": true,
+      "in_season": {
+        "checked_at": "2026-12-15",
+        "published_2026_before_deadline": "no",
+        "file": null,
+        "url": null,
+        "first_seen_2026": null,
+        "carries_neighborhood": "unknown",
+        "carries_state_class": "unknown",
+        "certified_2026_seen": null,
+        "pattern_2025": null,
+        "access": "public information request",
+        "load_with": null,
+        "evidence": [],
+        "notes": "Ellis PIA reply, Dec 2026: certified 2026 PACS export (8.0.x), loaded 12 Dec 2026. No public preliminary file found before the 2026 deadline. Staff look this year's values up by hand from the district's property search.",
+        "manual_lookup": true
+      }
     },
     {
       "county": "Rockwall",
@@ -1223,7 +1257,24 @@
       "confidence": "not_found",
       "files": {},
       "notes": "One district serving two counties — Potter and Randall. The cad_id/appraising_cad split in schema.sql exists for exactly this.",
-      "checked_note": "Checked 3 Oct 2026 in a browser: prad.org (Potter Randall Appraisal District, one office for both counties) has no data-export page - Reports, Forms and an Open Records Request form only. Records request needed."
+      "checked_note": "Checked 3 Oct 2026 in a browser: prad.org (Potter Randall Appraisal District, one office for both counties) has no data-export page - Reports, Forms and an Open Records Request form only. Records request needed.",
+      "loaded": true,
+      "in_season": {
+        "checked_at": "2026-12-15",
+        "published_2026_before_deadline": "no",
+        "file": null,
+        "url": null,
+        "first_seen_2026": null,
+        "carries_neighborhood": "unknown",
+        "carries_state_class": "unknown",
+        "certified_2026_seen": null,
+        "pattern_2025": null,
+        "access": "public information request",
+        "load_with": null,
+        "evidence": [],
+        "notes": "Potter-Randall PIA reply, Dec 2026: one PACS export per county, loaded 12 Dec 2026. No public preliminary file found before the 2026 deadline. Staff look this year's values up by hand from the district's property search.",
+        "manual_lookup": true
+      }
     },
     {
       "county": "Randall",
@@ -1235,7 +1286,24 @@
       "access": "unknown",
       "confidence": "not_found",
       "files": {},
-      "checked_note": "Same office as Potter (prad.org): no public data export as of 3 Oct 2026. Records request needed."
+      "checked_note": "Same office as Potter (prad.org): no public data export as of 3 Oct 2026. Records request needed.",
+      "loaded": true,
+      "in_season": {
+        "checked_at": "2026-12-15",
+        "published_2026_before_deadline": "no",
+        "file": null,
+        "url": null,
+        "first_seen_2026": null,
+        "carries_neighborhood": "unknown",
+        "carries_state_class": "unknown",
+        "certified_2026_seen": null,
+        "pattern_2025": null,
+        "access": "public information request",
+        "load_with": null,
+        "evidence": [],
+        "notes": "Potter-Randall PIA reply, Dec 2026: one PACS export per county, loaded 12 Dec 2026. No public preliminary file found before the 2026 deadline. Staff look this year's values up by hand from the district's property search.",
+        "manual_lookup": true
+      }
     },
     {
       "county": "Webb",
@@ -1247,7 +1315,24 @@
       "access": "unknown",
       "confidence": "not_found",
       "files": {},
-      "checked_note": "Checked 3 Oct 2026: www.webbcad.org (bare webbcad.org does not resolve) has no data-downloads page. Records request needed."
+      "checked_note": "Checked 3 Oct 2026: www.webbcad.org (bare webbcad.org does not resolve) has no data-downloads page. Records request needed.",
+      "loaded": true,
+      "in_season": {
+        "checked_at": "2026-12-15",
+        "published_2026_before_deadline": "no",
+        "file": null,
+        "url": null,
+        "first_seen_2026": null,
+        "carries_neighborhood": "unknown",
+        "carries_state_class": "unknown",
+        "certified_2026_seen": null,
+        "pattern_2025": null,
+        "access": "public information request",
+        "load_with": null,
+        "evidence": [],
+        "notes": "Webb: 2026 certified real-property export, loaded 12 Dec 2026. No public preliminary file found before the 2026 deadline. Staff look this year's values up by hand from the district's property search.",
+        "manual_lookup": true
+      }
     },
     {
       "county": "Bexar",
@@ -1354,7 +1439,24 @@
       "format": "ISW",
       "access": "public_information_request",
       "confidence": "not_found",
-      "files": {}
+      "files": {},
+      "loaded": true,
+      "in_season": {
+        "checked_at": "2026-12-15",
+        "published_2026_before_deadline": "no",
+        "file": null,
+        "url": null,
+        "first_seen_2026": null,
+        "carries_neighborhood": "unknown",
+        "carries_state_class": "unknown",
+        "certified_2026_seen": null,
+        "pattern_2025": null,
+        "access": "public information request",
+        "load_with": null,
+        "evidence": [],
+        "notes": "Parker PIA reply, Dec 2026: web property export, loaded with scripts/tx/load-webprop.mjs on 12 Dec 2026. Reappraises every other year. No public preliminary file found before the 2026 deadline. Staff look this year's values up by hand from the district's property search.",
+        "manual_lookup": true
+      }
     },
     {
       "county": "Tom Green",

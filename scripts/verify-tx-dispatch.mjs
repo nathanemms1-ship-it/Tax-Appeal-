@@ -63,9 +63,9 @@ const t = (name, cond) => (cond ? pass++ : failures.push(name));
   const refused = (st, c) => kitCountyOpen(st, c).open === false;
 
   t('a Texas county with no row is refused, not mailed from the body',
-    getAppealAddress('TX', 'Midland') == null && getAppealAddress('TX', 'Potter') == null
+    getAppealAddress('TX', 'Midland') == null && getAppealAddress('TX', 'Hood') == null
     && kitCountyOpen('TX', 'Midland').open === false
-    && kitCountyOpen('TX', 'Potter').open === false);
+    && kitCountyOpen('TX', 'Hood').open === false);
   t('so is a Georgia one', getAppealAddress('GA', 'Nowhere') == null && refused('GA', 'Nowhere'));
   t('a seeded-but-unverified county is still refused',
     getAppealAddress('TX', 'Wichita') != null && !isMailable(getAppealAddress('TX', 'Wichita'))
