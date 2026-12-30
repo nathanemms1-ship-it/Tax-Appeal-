@@ -1,3 +1,4 @@
+import { useRouter } from 'next/router';
 import { C, FONTS } from "../lib/theme";
 /**
  * Site-wide "not filing yet" banner, rendered from _app.js on every page while
@@ -19,8 +20,20 @@ import { C, FONTS } from "../lib/theme";
  * The one countdown that had to be edited anyway is on /florida, which said
  * "Lock in the $89 rate today" — a banner cannot soften a sentence that specific.
  */
+/** The state the visitor is reading about, so the form opens on it. */
+export function bannerState(path) {
+  const m = /^\/(texas|georgia|florida)(?:\/|$)/.exec(path) || /^\/counties\/.*-(tx|ga|fl)$/.exec(path);
+  if (m) return { texas: 'TX', georgia: 'GA', florida: 'FL' }[m[1]] || m[1].toUpperCase();
+  if (/^\/(houston|dallas|fort-worth|austin|san-antonio|el-paso)$/.test(path)) return 'TX';
+  if (/^\/(atlanta|augusta)$/.test(path)) return 'GA';
+  if (/^\/(miami|tampa|orlando|jacksonville|fort-lauderdale)$/.test(path)) return 'FL';
+  return null;
+}
+
 export default function WaitlistBanner() {
+  const router = useRouter();
   if (process.env.NEXT_PUBLIC_SALES_ENABLED === 'true') return null;
+  const st = bannerState((router?.asPath || '').split(/[?#]/)[0]);
 
   return (
     <div
@@ -38,7 +51,7 @@ export default function WaitlistBanner() {
       <strong style={{ color: C.gold }}>We&apos;re not taking orders yet.</strong>{' '}
       TaxAppeal USA is finishing county verification before taking any orders.{' '}
       <a
-        href="/apply"
+        href={st ? `/apply?state=${st}` : '/apply'}
         style={{ color: C.white, textDecoration: 'underline', fontWeight: 600, whiteSpace: 'nowrap' }}
       >
         Join the waitlist →

@@ -391,7 +391,7 @@ export default function CheckPage({ region = 'ANY' }) {
     if (!street.trim()) return;
     setState({ status: 'loading', data: null, error: null });
     try {
-      const r = await fetch('/api/check', {
+      const send = () => fetch('/api/check', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         // `source` tells check_events which page ran this. /apply runs the SAME
@@ -400,6 +400,8 @@ export default function CheckPage({ region = 'ANY' }) {
         // with re-checks from people who had already cleared the gate.
         body: JSON.stringify({ street: street.trim(), zip: zip.trim(), source: 'check', ...(region === 'TX' && (!zip.trim() || /^(7[5-9]|885)/.test(zip.trim())) ? { state: 'TX' } : {}), ...(county ? { county, state: 'TX' } : {}) }),
       });
+      // A dropped connection gets one quiet retry before the visitor hears about it.
+      const r = await send().catch(() => new Promise((ok) => setTimeout(ok, 1200)).then(send));
       const d = await r.json();
       if (!r.ok) throw new Error(d.error || 'Something went wrong.');
       // The one moment we KNOW a unit is what is missing. Opening it here is why
@@ -410,7 +412,7 @@ export default function CheckPage({ region = 'ANY' }) {
       if (d && d.state) setLeadState(d.state);
       setState({ status: 'done', data: d, error: null });
     } catch (err) {
-      setState({ status: 'idle', data: null, error: err.message });
+      setState({ status: 'idle', data: null, error: err instanceof TypeError ? 'We couldn\u2019t reach the server. Check your connection and press the button again.' : err.message });
     }
   }
 
@@ -854,7 +856,7 @@ export default function CheckPage({ region = 'ANY' }) {
           )}
 
           {state.error && (
-            <p style={{ color: C.amber, fontSize: 15 }}>{state.error}</p>
+            <p style={{ color: '#8A5A00', fontSize: 15 }}>{state.error}</p>
           )}
 
           {/* ── No record ─────────────────────────────────────────────────── */}
@@ -938,7 +940,7 @@ export default function CheckPage({ region = 'ANY' }) {
                 </form>
               )}
               {emailState === 'error' && (
-                <p style={{ color: C.amber, fontSize: 14, marginTop: 10 }}>That didn&rsquo;t save — please try again.</p>
+                <p style={{ color: '#8A5A00', fontSize: 14, marginTop: 10 }}>That didn&rsquo;t save — please try again.</p>
               )}
             </div>
           )}
