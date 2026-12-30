@@ -18,6 +18,8 @@ const TX_TAX_YEAR = currentTaxYear();
 const TX_DEADLINE = deadlineShort(TX_TAX_YEAR);
 const TX_DEADLINE_SENTENCE = deadlineSentence(TX_TAX_YEAR);
 
+const TX_COUNTIES_ANSWER = "Homeowners in all 254 counties can use our free guides. We add counties to our $89 kit one at a time, because each one needs that district's own roll and a confirmed mailing address. The counties covered now, including Harris, Dallas, Tarrant and Travis, are marked in the county list on this page.";
+
 const faqs = [
   ["What is the deadline to protest property taxes in Texas?", `${TX_DEADLINE_SENTENCE} If you miss this window, you cannot protest until the following year.`],
   ["How much can I save by protesting my Texas property taxes?", "It depends on the gap between your appraised value and similar homes, and on the 10% homestead cap — a lower market value doesn't always lower your bill. That is why we check whether a protest will actually lower your tax bill, after caps and exemptions, before you pay. If it won't, we'll tell you, and we won't sell you one. We never promise a specific saving. With TaxAppeal's flat $89 kit you keep 100% of any saving — many firms take 25–50% of what you save."],
@@ -25,7 +27,7 @@ const faqs = [
   ["How does TaxAppeal compare to other Texas property tax protest companies?", "Most Texas protest firms charge 25–50% of your savings as a contingency fee. On a $2,000 reduction, that's $500–$1,000 in fees. TaxAppeal charges a flat $89 for a ready-to-sign protest kit — you keep every dollar you save. The difference: we check the bill impact before you pay, and you sign and mail the protest yourself."],
   ["Do I need to attend a hearing if I file a property tax protest?", "Not necessarily. Many protests are settled at an informal conference with the appraisal district, and you can ask the ARB to decide on your written evidence. TaxAppeal USA does not represent you or attend for you: the appraisal district writes to you directly. Forward us anything it sends and we'll help you understand it."],
   ["What evidence goes in my TaxAppeal protest kit?", "The appraisal district's own roll: an equal-and-uniform comparison showing how similar homes near you are valued, under Texas Tax Code §41.43(b). The kit also includes Comptroller Form 50-132 filled in, a one-page checklist and a return envelope addressed to your appraisal district."],
-  ["Which Texas counties does TaxAppeal serve?", "TaxAppeal prepares protest kits for all 254 Texas counties including Harris, Dallas, Tarrant, Bexar, Travis, Collin, Denton, Fort Bend, Williamson, Montgomery, and every other county in the state."],
+  ["Which Texas counties does TaxAppeal serve?", TX_COUNTIES_ANSWER],
   ["Can my property tax assessment go up if I protest?", "No. Texas law prevents your assessment from being raised as a result of your protest."],
   ["What is the Appraisal Review Board (ARB) in Texas?", "The Appraisal Review Board is an independent panel that hears property tax protests in Texas. If your informal hearing with the appraisal district doesn't result in an acceptable reduction, your case proceeds to the ARB where you present comparable sales evidence to a three-person panel."],
   ["Can I protest my Texas property taxes every year?", "Yes. Texas homeowners can file a new protest every single year. Your Notice of Appraised Value resets each spring, giving you a fresh window to challenge the value — even if you protested last year."],
@@ -80,15 +82,16 @@ const cities = [
   },
 ];
 
-export default function Texas() {
+export default function Texas({ openCounties = [] }) {
+  const isOpen = new Set(openCounties);
   const router = useRouter();
-  const go = () => router.push('/apply');
+  const go = () => router.push('/texas/check');
 
   return (
     <>
       <Head>
         <title>Texas Property Tax Protest Service | $89 Kit — TaxAppeal</title>
-        <meta name="description" content="Protest your Texas property taxes for $89 flat. We check first, then mail you a ready-to-sign Form 50-132 protest kit. You sign it and mail it. All 254 counties." />
+        <meta name="description" content="Protest your Texas property taxes for $89 flat. We check first, then mail you a ready-to-sign Form 50-132 protest kit. You sign it and mail it." />
         <link rel="canonical" href="https://www.taxappealusa.com/texas" key="canonical" />
         <meta property="og:title" content="Texas Property Tax Protest — $89 Flat Fee | TaxAppeal" key="og:title" />
         <meta property="og:description" content="We check whether a protest will lower your Texas tax bill before you pay. If it will, we mail you a ready-to-sign protest kit for $89 flat. Keep 100% of your savings." key="og:description" />
@@ -99,7 +102,7 @@ export default function Texas() {
           "name": "Texas Property Tax Protest Kit",
           "provider": { "@type": "Organization", "name": "TaxAppeal USA" },
           "areaServed": { "@type": "State", "name": "Texas" },
-          "description": "A check of whether a protest will lower the tax bill, then a ready-to-sign Form 50-132 protest kit mailed to the Texas homeowner, who signs it and mails it. Covers all 254 counties.",
+          "description": "A check of whether a protest will lower the tax bill, then a ready-to-sign Form 50-132 protest kit mailed to the Texas homeowner, who signs it and mails it. Available in the counties marked on this page.",
           "offers": { "@type": "Offer", "price": "89.00", "priceCurrency": "USD" }
         })}} />
       
@@ -169,7 +172,7 @@ export default function Texas() {
             We check whether a protest will actually lower your tax bill, after caps and exemptions, before you pay. If it won&apos;t, we&apos;ll tell you, and we won&apos;t sell you one. If it will, we mail you a ready-to-sign kit: Comptroller Form 50-132 filled in, the appraisal district&apos;s own numbers as evidence, and a return envelope addressed to the district. You sign it and mail it — a flat $89. Keep 100% of your savings.
           </p>
           <div className="hero-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr 1fr", gap: 16, marginBottom: 32 }}>
-            {[["$89", "Flat fee"], ["0%", "Of your savings taken"], ["You", "Sign it and mail it"], ["254", "TX counties"]].map(([n, l]) => (
+            {[["$89", "Flat fee"], ["0%", "Of your savings taken"], ["You", "Sign it and mail it"], [String(openCounties.length), "Counties covered"]].map(([n, l]) => (
               <div key={l} style={{ background: C.darkNavy, borderRadius: 10, padding: "16px", textAlign: "center" }}>
                 <div style={{ fontFamily: "'DM Serif Display', serif", fontSize: 28, color: C.gold }}>{n}</div>
                 <div style={{ fontSize: 11, color: "#5A7A9F", marginTop: 4 }}>{l}</div>
@@ -177,7 +180,7 @@ export default function Texas() {
             ))}
           </div>
           <button className="btn-primary" style={{ background: C.gold, color: C.darkNavy, fontSize: 17, padding: "18px 44px" }} onClick={go}>
-            Check My Texas Protest — $89 →
+            Check My Texas Home — Free →
           </button>
           <div style={{ fontSize: 13, color: "#5A7A9F", marginTop: 12 }}>Before notices go out you can reserve your kit in most districts. It goes out once your district publishes its data, not the day notices arrive; we check again then, and refund you in full if the case is gone or the data comes too late.</div>
         </div>
@@ -220,12 +223,12 @@ export default function Texas() {
       {/* All 254 Counties */}
       <section style={{ padding: "56px 40px", background: C.white }}>
         <div style={{ maxWidth: 900, margin: "0 auto" }}>
-          <h2 style={{ fontFamily: "'DM Serif Display', serif", fontSize: 30, textAlign: "center", marginBottom: 12 }}>All 254 Texas Counties Served</h2>
-          <p style={{ fontSize: 15, color: C.bodyGray, textAlign: "center", marginBottom: 36 }}>From Houston to El Paso, Dallas to the Rio Grande Valley — every Texas homeowner can protest.</p>
+          <h2 style={{ fontFamily: "'DM Serif Display', serif", fontSize: 30, textAlign: "center", marginBottom: 12 }}>Texas Property Tax Protest by County</h2>
+          <p style={{ fontSize: 15, color: C.bodyGray, textAlign: "center", marginBottom: 36 }}>Every Texas homeowner can protest. Pick your county for its deadline, appraisal district and how to file. Counties marked ✓ are covered by our $89 kit; the rest have a free guide and a notification when we open. <a href="/texas/protest-deadline" style={{ color: C.navy }}>See the Texas protest deadline</a>.</p>
           <div className="counties-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr 1fr", gap: 4 }}>
             {counties.map(c => (
               <a key={c.slug} href={`/counties/${c.slug}`} style={{ fontSize: 12, color: C.bodyGray, padding: "6px 4px", display: "flex", alignItems: "center", gap: 5, textDecoration: "none" }}>
-                <span style={{ color: C.green, fontSize: 11, flexShrink: 0 }}>✓</span> {`${c.name} County (${c.city})`}
+                <span style={{ color: C.green, fontSize: 11, flexShrink: 0, width: 10 }}>{isOpen.has(c.slug) ? "✓" : ""}</span> {`${c.name} County (${c.city})`}
               </a>
             ))}
           </div>
@@ -326,7 +329,7 @@ export default function Texas() {
         <h2 style={{ fontFamily: "'DM Serif Display', serif", fontSize: 34, color: C.white, marginBottom: 12 }}>Ready to protest your Texas property taxes?</h2>
         <p style={{ fontSize: 16, color: C.mutedGray, marginBottom: 28 }}>Texas lets you protest your appraised value every single year. We check first; the kit is $89 flat — no percentage cuts. We do not file your protest: you sign it and mail it.</p>
         <button className="btn-primary" style={{ background: C.gold, color: C.darkNavy, fontSize: 17, padding: "18px 44px" }} onClick={go}>
-          Start My Texas Protest — $89 →
+          Check My Texas Home — Free →
         </button>
       </section>
 
@@ -351,4 +354,10 @@ export default function Texas() {
       </footer>
     </>
   );
+}
+
+/** Which counties we can sell a kit in, from the same rule checkout uses. */
+export async function getStaticProps() {
+  const { txCountyOffer } = await import('../lib/tx/countyOffer');
+  return { props: { openCounties: ALL_COUNTIES.filter((c) => c.code === 'TX' && txCountyOffer(c.name, { district: c.district }).sells).map((c) => c.slug) }, revalidate: 43200 };
 }

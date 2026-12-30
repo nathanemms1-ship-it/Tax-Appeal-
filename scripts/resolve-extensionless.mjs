@@ -38,6 +38,8 @@ export async function resolve(specifier, context, nextResolve) {
         } catch { /* try the next */ }
       }
     }
+    // next/link and friends ship as next/link.js with no exports map.
+    if (/^next\/[a-z-]+$/.test(specifier)) return nextResolve(`${specifier}.js`, context);
     throw err;
   }
 }

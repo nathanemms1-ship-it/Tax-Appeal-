@@ -94,9 +94,9 @@ export default function TexasCityPage({ city, taxYear, deadlineText, deadlineSen
       <Head>
         {/* Single template literal — see pages/florida/[city].js. The two-child form
             served `Midland<!-- --> Property Tax Protest Service | ...`. */}
-        <title>{`${city.name} Property Tax Protest Service | $89 Kit | TaxAppeal USA`}</title>
+        <title>{`${city.name}, TX Property Tax Protest | $89 Kit | TaxAppeal`}</title>
         <meta name="description" content={txWaiting
-          ? `How to protest your ${city.name} property taxes: the ${city.district}, the ${deadlineText} deadline and Form 50-132. Get notified when our $89 kit opens in ${city.county} County.`
+          ? `How to protest your ${city.name} property taxes: the ${city.district}, the ${deadlineText} deadline and Form 50-132.`
           : txPreOrder
             ? `Protest your ${city.name} property taxes for $89 flat. Check your home free now; reserve your ready-to-sign kit from ${tx.preOrderText}. No % cuts.`
             : `Protest your ${city.name} property taxes for $89 flat. We check whether a protest can lower your bill first, then mail you a ready-to-sign kit. No % cuts.`} />
@@ -148,7 +148,7 @@ export default function TexasCityPage({ city, taxYear, deadlineText, deadlineSen
         </a>
         {txWaiting
           ? <a href="#notify"><button className="btn-primary" style={{ padding: "10px 22px", fontSize: 14 }}>Notify me →</button></a>
-          : <Link href={txPreOrder ? "/check" : "/apply"}><button className="btn-primary" style={{ padding: "10px 22px", fontSize: 14 }}>{txPreOrder ? "Check my home free →" : "Start my protest →"}</button></Link>}
+          : <Link href={txPreOrder ? "/texas/check" : "/apply?state=TX"}><button className="btn-primary" style={{ padding: "10px 22px", fontSize: 14 }}>{txPreOrder ? "Check my home free →" : "Start my protest →"}</button></Link>}
       </div>
 
       <Breadcrumb trail={trail} selfUrl={canonicalUrl} />
@@ -191,7 +191,7 @@ export default function TexasCityPage({ city, taxYear, deadlineText, deadlineSen
               <strong style={{ color: C.gold }}>{tx.heading}.</strong> {tx.body}
             </p>
           )}
-          <Link href={txPreOrder ? "/check" : "/apply"}>
+          <Link href={txPreOrder ? "/texas/check" : "/apply?state=TX"}>
             <button className="btn-gold" style={{ fontSize: 17, padding: "18px 44px" }}>
               {txPreOrder ? <>Check My {city.name} Home — Free →</> : <>Check My {city.name} Protest — $89 →</>}
             </button>
@@ -389,7 +389,7 @@ export default function TexasCityPage({ city, taxYear, deadlineText, deadlineSen
         {txWaiting ? (
           <a href="#notify"><button className="btn-gold">Notify Me When {city.county} County Opens →</button></a>
         ) : (
-          <Link href={txPreOrder ? "/check" : "/apply"}>
+          <Link href={txPreOrder ? "/texas/check" : "/apply?state=TX"}>
             <button className="btn-gold">{txPreOrder ? <>Check My {city.name} Home — Free →</> : <>Start My {city.name} Protest — $89 →</>}</button>
           </Link>
         )}

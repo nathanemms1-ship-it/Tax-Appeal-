@@ -42,7 +42,7 @@ export default function Landing() {
    * homeowner we have to turn away is someone we can email when their situation
    * changes, rather than an anonymous bounce.
    */
-  const go = () => router.push('/apply');
+  const go = () => router.push('/check');
 
   const faqs = [
     ["Will an appeal actually lower my tax bill?", "We check whether an appeal will actually lower your tax bill, after caps and exemptions, before you pay. If it won't, we'll tell you, and we won't sell you one. Homestead caps and local freezes can hold a bill flat even when the value drops, so we look at the bill, not just the value."],

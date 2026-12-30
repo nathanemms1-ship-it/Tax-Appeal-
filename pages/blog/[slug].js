@@ -65,8 +65,8 @@ export async function getStaticProps({ params }) {
       stat: String(c.florida.served),
       statLabel: c.florida.complete ? 'FL counties covered' : `of ${c.florida.total} FL counties covered`,
     },
-    '/texas':   { bullet: `All ${c.texas.served} Texas counties`,     stat: String(c.texas.served),   statLabel: 'TX counties covered' },
-    '/georgia': { bullet: `All ${c.georgia.served} Georgia counties`, stat: String(c.georgia.served), statLabel: 'GA counties covered' },
+    '/texas':   { bullet: `${c.texas.served} Texas counties covered`,     stat: String(c.texas.served),   statLabel: 'TX counties covered' },
+    '/georgia': { bullet: `${c.georgia.served} Georgia counties covered`, stat: String(c.georgia.served), statLabel: 'GA counties covered' },
   };
   const fallback = {
     bullet: c.servingStates.join(' · '),
@@ -79,6 +79,8 @@ export async function getStaticProps({ params }) {
 
 export default function BlogPost({ post, coverage }) {
   const router = useRouter();
+  // The post's own state decides where its buttons go. 29 Dec 2026.
+  const checkHref = { '/texas': '/texas/check', '/georgia': '/apply?state=GA', '/florida': '/check' }[post.stateSlug] || '/check';
 
   const articleSchema = {
     "@context": "https://schema.org",
@@ -101,7 +103,7 @@ export default function BlogPost({ post, coverage }) {
   return (
     <>
       <Head>
-        <title>{post.metaTitle}</title>
+        <title>{post.metaTitle.length > 60 ? post.metaTitle.replace(/\s*[|—-]\s*TaxAppeal(?: USA)?\s*$/, '') : post.metaTitle}</title>
         <meta name="description" content={post.metaDescription} />
         <link rel="canonical" href={`https://www.taxappealusa.com/blog/${post.slug}`} key="canonical" />
         <meta property="og:title" content={post.metaTitle} key="og:title" />
@@ -153,7 +155,7 @@ export default function BlogPost({ post, coverage }) {
             <div style={{ fontSize: 9, textTransform: "uppercase", letterSpacing: "1.5px", color: C.mutedGray }}>Property Tax Dispute</div>
           </div>
         </a>
-        <button className="btn-primary" onClick={() => router.push('/apply')}>Check your property →</button>
+        <button className="btn-primary" onClick={() => router.push(checkHref)}>Check your property →</button>
       </div>
 
       {/* Was a hand-rolled trail with no BreadcrumbList behind it — visible to a
@@ -264,7 +266,7 @@ export default function BlogPost({ post, coverage }) {
                 <button
                   className="btn-primary"
                   style={{ background: C.gold, color: C.darkNavy, width: "100%", fontSize: 14, padding: "13px 0" }}
-                  onClick={() => window.location.href = '/apply'}
+                  onClick={() => router.push(checkHref)}
                 >
                   Check your property — free
                 </button>
@@ -329,7 +331,7 @@ export default function BlogPost({ post, coverage }) {
         <button
           className="btn-primary"
           style={{ background: C.gold, color: C.darkNavy, fontSize: 16, padding: "16px 44px" }}
-          onClick={() => router.push('/apply')}
+          onClick={() => router.push(checkHref)}
         >
           Check your property — free
         </button>

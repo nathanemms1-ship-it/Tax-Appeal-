@@ -94,6 +94,10 @@ const FL_CITY_TO_CITY = {
  * accurate and is what ranks. Revisit only if the page ever comes down.
  */
 const LEGACY_BLOG = {
+  // Linked from our own posts until 29 Dec 2026; no such posts exist.
+  'texas-property-tax-protest-guide-2026': '/texas/protest-deadline',
+  'how-to-protest-property-taxes-harris-county': '/counties/harris-county-tx',
+  'alabama-first-time-property-tax-appeal-guide-2026': '/alabama',
   'texas-property-tax-protest-guide-2026': '/texas',
   'alabama-first-time-property-tax-appeal-guide-2026': '/alabama',
 }

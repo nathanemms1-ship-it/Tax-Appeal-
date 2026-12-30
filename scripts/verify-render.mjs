@@ -210,9 +210,15 @@ try {
    *
    * The miss branch must exclude EVERY reason that has a dedicated branch.
    */
-  const missCond = (check.match(/\{d && !d\.found && (d\.reason !== [^&]+&&\s*)+\(/) || [''])[0];
+  const missCond = (check.match(/\{d && (?:!is[A-Z]\w+ && )*!d\.found && (d\.reason !== [^&]+&&\s*)+\(/) || [''])[0];
   const excluded = [...missCond.matchAll(/d\.reason !== '([a-z_]+)'/g)].map((m) => m[1]);
   const dedicated = [...check.matchAll(/d\.reason === '([a-z_]+)'/g)].map((m) => m[1]);
+  // 29 Dec 2026: the Texas and Georgia screens are guarded by a flag, so a reason the
+  // flag's own definition names is excluded too.
+  for (const [, flag] of missCond.matchAll(/!(is[A-Z]\w+)/g)) {
+    const def = (check.match(new RegExp(`const ${flag} = [^;]+;`)) || [''])[0];
+    excluded.push(...[...def.matchAll(/d\.reason === '([a-z_]+)'/g)].map((m) => m[1]));
+  }
   const swallowed = [...new Set(dedicated)].filter((r) => !excluded.includes(r));
   if (swallowed.length) {
     throw new Error(`the miss branch still catches ${swallowed.join(', ')}`);

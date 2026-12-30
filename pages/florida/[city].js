@@ -225,14 +225,14 @@ export default function FloridaCityPage({ city, countySlug, seasonYear, preOrder
           const days = Math.ceil((windowOpen - today) / (1000*60*60*24));
           return (
             <div style={barStyle}>
-              🔒 Reserve your {city.county} County kit now — TRIM notices start arriving in {days} days. We check again when your values come out, and refund you in full if the case is gone. <a href="/apply" style={{ color: C.darkNavy, textDecoration: 'underline', marginLeft: 6, fontWeight: 700 }}>Get started →</a>
+              🔒 Reserve your {city.county} County kit now — TRIM notices start arriving in {days} days. We check again when your values come out, and refund you in full if the case is gone. <a href="/apply?state=FL" style={{ color: C.darkNavy, textDecoration: 'underline', marginLeft: 6, fontWeight: 700 }}>Get started →</a>
             </div>
           );
         }
         if (today >= windowOpen && today <= windowClose) {
           return (
             <div style={barStyle}>
-              🚨 Florida's petition window is open — your petition must reach the VAB within your county's 25-day deadline. <a href="/apply" style={{ color: C.darkNavy, textDecoration: 'underline', marginLeft: 6, fontWeight: 700 }}>Get started →</a>
+              🚨 Florida's petition window is open — your petition must reach the VAB within your county's 25-day deadline. <a href="/apply?state=FL" style={{ color: C.darkNavy, textDecoration: 'underline', marginLeft: 6, fontWeight: 700 }}>Get started →</a>
             </div>
           );
         }
@@ -243,7 +243,7 @@ export default function FloridaCityPage({ city, countySlug, seasonYear, preOrder
       <div style={{ fontFamily: FONTS.body, color: "#1B2A4A", maxWidth: "1100px", margin: "0 auto", padding: "0 24px" }}>
         <nav style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "20px 0", borderBottom: "1px solid #e5e7eb" }}>
           <Link href="/" style={{ textDecoration: "none" }}><span style={{ fontSize: "22px", fontWeight: "800", color: "#1B2A4A" }}>TaxAppeal <span style={{ color: "#C9A84C" }}>USA</span></span></Link>
-          <Link href="/apply"><button style={{ background: "#C9A84C", color: "#1B2A4A", border: "none", borderRadius: "8px", padding: "12px 28px", fontWeight: "700", fontSize: "15px", cursor: "pointer" }}>Start My Appeal — {feeCta}</button></Link>
+          <Link href="/apply?state=FL"><button style={{ background: "#C9A84C", color: "#1B2A4A", border: "none", borderRadius: "8px", padding: "12px 28px", fontWeight: "700", fontSize: "15px", cursor: "pointer" }}>Start My Appeal — {feeCta}</button></Link>
         </nav>
 
         {/* Breadcrumb — built from the same `trail` the JSON-LD above uses. The
@@ -290,7 +290,7 @@ export default function FloridaCityPage({ city, countySlug, seasonYear, preOrder
               petition.
             </div>
           )}
-          <Link href="/apply"><button style={{ background: "#C9A84C", color: "#1B2A4A", border: "none", borderRadius: "10px", padding: "16px 40px", fontWeight: "800", fontSize: "18px", cursor: "pointer", marginBottom: "40px" }}>Appeal My {city.name} Taxes</button></Link>
+          <Link href="/apply?state=FL"><button style={{ background: "#C9A84C", color: "#1B2A4A", border: "none", borderRadius: "10px", padding: "16px 40px", fontWeight: "800", fontSize: "18px", cursor: "pointer", marginBottom: "40px" }}>Appeal My {city.name} Taxes</button></Link>
         </section>
 
         <div style={{ background: "#1B2A4A", color: "white", borderRadius: "12px", padding: "20px 32px", textAlign: "center", margin: "0 32px 48px" }}>
@@ -367,7 +367,7 @@ export default function FloridaCityPage({ city, countySlug, seasonYear, preOrder
         <section style={{ padding: "60px 0", textAlign: "center", borderTop: "1px solid #e5e7eb" }}>
           <h2 style={{ fontSize: "36px", fontWeight: "800", marginBottom: "16px" }}>Ready to Appeal Your {city.name} Property Taxes?</h2>
           <p style={{ fontSize: "18px", color: "#6b7280", maxWidth: "560px", margin: "0 auto 32px" }}>We check first, before you pay. {priceLine} — and we never take a percentage of your savings.</p>
-          <Link href="/apply"><button style={{ background: "#C9A84C", color: "#1B2A4A", border: "none", borderRadius: "10px", padding: "18px 48px", fontWeight: "800", fontSize: "20px", cursor: "pointer" }}>Start My Appeal — {feeCta}</button></Link>
+          <Link href="/apply?state=FL"><button style={{ background: "#C9A84C", color: "#1B2A4A", border: "none", borderRadius: "10px", padding: "18px 48px", fontWeight: "800", fontSize: "20px", cursor: "pointer" }}>Start My Appeal — {feeCta}</button></Link>
           <p style={{ fontSize: "13px", color: "#9ca3af", marginTop: "16px" }}>Florida Statute §194.011 · TRIM Notice VAB Petition · You sign it and mail it</p>
         </section>
 

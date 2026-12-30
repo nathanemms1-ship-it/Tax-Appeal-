@@ -30,7 +30,7 @@ export default function GeorgiaCityPage({ city }) {
       <Head>
         {/* Single template literal — see pages/florida/[city].js. The two-child form
             served `Rome<!-- --> Property Tax Appeal | ...`. */}
-        <title>{`${city.name} Property Tax Appeal | $89 Flat Fee | TaxAppeal USA`}</title>
+        <title>{`${city.name}, GA Property Tax Appeal | $89 Kit | TaxAppeal`}</title>
         <meta name="description" content={`Appeal your ${city.name} property taxes for $89 flat. We check first, then mail you a ready-to-sign appeal kit to sign and mail. 45-day deadline.`} />
         <link rel="canonical" href={`https://www.taxappealusa.com/georgia/${city.slug}`} key="canonical" />
         <meta property="og:title" content={`${city.name} Property Tax Appeal — $89 | TaxAppeal USA`} key="og:title" />
@@ -46,7 +46,7 @@ export default function GeorgiaCityPage({ city }) {
           <LogoMark />
           <div><div style={{fontFamily:"'DM Serif Display',serif",fontSize:18,color:C.darkNavy}}>TaxAppeal USA</div><div style={{fontSize:9,textTransform:"uppercase",letterSpacing:"1.5px",color:C.mutedGray}}>Property Tax Dispute</div></div>
         </a>
-        <Link href="/apply"><button className="btn-primary">Start my appeal →</button></Link>
+        <Link href="/apply?state=GA"><button className="btn-primary">Check my home →</button></Link>
       </div>
 
       <div style={{background:C.white,borderBottom:`1px solid ${C.border}`,padding:"10px 40px"}}>
@@ -73,7 +73,7 @@ export default function GeorgiaCityPage({ city }) {
               </div>
             ))}
           </div>
-          <Link href="/apply"><button className="btn-gold">Check My {city.name} Appeal — $89 →</button></Link>
+          <Link href="/apply?state=GA"><button className="btn-gold">Check My {city.name} Home →</button></Link>
           <div style={{fontSize:13,color:"#5A7A9F",marginTop:12}}>If it won&apos;t lower your bill, we&apos;ll tell you, and we won&apos;t sell you one. 45-day deadline from your notice date.</div>
         </div>
       </section>
@@ -182,7 +182,7 @@ export default function GeorgiaCityPage({ city }) {
       <section style={{background:C.navy,padding:"64px 40px",textAlign:"center"}}>
         <h2 style={{fontFamily:"'DM Serif Display',serif",fontSize:34,color:C.white,marginBottom:12}}>Ready to appeal your {city.name} property taxes?</h2>
         <p style={{fontSize:16,color:C.mutedGray,marginBottom:28,maxWidth:560,margin:"0 auto 28px"}}>{city.name} homeowners — we check whether an appeal can actually lower your bill before you pay. $89 flat — 45-day deadline from your notice.</p>
-        <Link href="/apply"><button className="btn-gold">Check My {city.name} Appeal — $89 →</button></Link>
+        <Link href="/apply?state=GA"><button className="btn-gold">Check My {city.name} Home →</button></Link>
         <p style={{fontSize:13,color:"#5A7A9F",marginTop:16}}>O.C.G.A. § 48-5-311 · {city.district} · You sign it and mail it</p>
       </section>
 

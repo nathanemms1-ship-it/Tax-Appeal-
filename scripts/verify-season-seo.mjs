@@ -64,10 +64,10 @@ if (!process.argv.includes('--source-only') && existsSync(out('counties/cobb-cou
   const html = (p) => readFileSync(out(p), 'utf8');
   const ga = seasonYear('GA'); const fy = seasonYear('FL');
   const cobb = html('counties/cobb-county-ga');
-  t(`a Georgia county page is about ${ga}, with the 45-day rule and no April 1`, cobb.includes(`${ga} Deadline: 45 days from the date on your assessment notice`) && !/April 1/.test(cobb) && cobb.includes(`Property Tax Appeal ${ga} | TaxAppeal USA`));
+  t(`a Georgia county page is about ${ga}, with the 45-day rule and no April 1`, cobb.includes(`${ga} Deadline: 45 days from the date on your assessment notice`) && !/April 1/.test(cobb) && cobb.includes(`Property Tax Appeal ${ga}: How to File`));
   const hills = html('counties/hillsborough-county-fl');
   const dl = flSeasonDeadline('Hillsborough');
-  t(`a Florida county page is about ${fy}, with the season's own deadline wording`, hills.includes(`Property Tax Appeal ${fy} | TaxAppeal USA`) && hills.includes(dl.short) && (dl.known || !hills.includes(`${fy} Deadline: Sep`)));
+  t(`a Florida county page is about ${fy}, with the season's own deadline wording`, hills.includes(`Property Tax Appeal ${fy}: How to File`) && hills.includes(dl.short) && (dl.known || !hills.includes(`${fy} Deadline: Sep`)));
   t('the Tampa page never gives Hillsborough the statewide 18 Sept', !/September 18/.test(html('tampa')));
   const city = html('florida/brandon-fl');
   t('a Florida city page carries the season\'s deadline sentence', city.includes(dl.sentence.replace(/'/g, '&#x27;')) || city.includes(dl.sentence));

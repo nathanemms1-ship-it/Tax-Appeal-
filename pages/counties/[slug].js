@@ -39,6 +39,7 @@ const SEASON = { GA: seasonDates('GA'), FL: seasonDates('FL'), AR: seasonDates('
 // Renders only for Texas counties whose certified roll we actually hold, and
 // returns null for every other page. See the file header: pages follow data.
 import CountyRollFacts from '../../components/CountyRollFacts';
+import CountyLocalFacts from '../../components/CountyLocalFacts';
 import SeasonNotice from '../../components/SeasonNotice';
 import { stateSaleStatus } from '../../lib/stateService';
 import { txCountyOffer } from '../../lib/tx/countyOffer';
@@ -260,7 +261,7 @@ const faqs = (county, fl) => {
   ];
 };
 
-export default function CountyPage({ county, fl, contentRevised, note = null, txOffer = null }) {
+export default function CountyPage({ county, fl, contentRevised, note = null, txOffer = null, cities = [], gaRates = null }) {
   if (!county) return <div style={{ padding: 40, color: C.text }}>County not found.</div>;
 
   const t = termsFor(county);
@@ -301,16 +302,18 @@ export default function CountyPage({ county, fl, contentRevised, note = null, tx
      competitor bakes a literal year here — O'Connor, Ballard ("Lower Your 2026
      Taxes"), HomeTaxShield — and all of them have to hand-rewrite every county
      page each spring. Ours recomputes. */
-  const title = `${county.name} County, ${county.state} Property Tax ${action} ${t.year} | TaxAppeal USA`;
+  const title = `${county.name} County, ${county.code} Property Tax ${action} ${t.year}: How to File`;
   const description = county.code === "FL" && fl
-    ? `${county.name} County, Florida VAB petition ${t.year} — deadline ${fl.deadlineKnown ? fl.deadlineText : "25 days after your TRIM notice"}. We check first, then mail you a ready-to-sign DR-486 kit for $89. You pay the ${fl.feeText} county fee.`
+    ? `${county.name} County, Florida VAB petition ${t.year}. Deadline: ${fl.deadlineKnown ? fl.deadlineText : "25 days after your TRIM notice"}. We check first, then mail a ready-to-sign kit for $89.`
     : txWaiting
-      ? `How to protest your ${county.name} County, Texas property taxes in ${t.year} — deadline ${deadlineFor(county)}, Form 50-132 and the evidence the district wants. ${tx.kind === "not_covered" ? `Get notified when our $89 kit opens in ${county.name} County.` : `Get notified when ${county.name} County opens for our $89 kit.`}`
+      ? `How to protest property taxes in ${county.name} County, Texas in ${t.year}: the ${deadlineFor(county)} deadline, Form 50-132 and the evidence to send.`
     : txPreOrder
-      ? `${county.name} County, Texas property tax protest for ${t.year} — deadline ${deadlineFor(county)}. Check your home free now; reserve your ready-to-sign $89 protest kit from ${tx.preOrderText}.`
+      ? `How to protest property taxes in ${county.name} County, Texas. ${t.year} deadline: ${deadlineFor(county)}. Check your home free, then get a ready-to-sign $89 kit.`
+    : county.code === "GA"
+      ? `How to appeal property taxes in ${county.name} County, Georgia: the 45-day deadline, ${t.year} rules, local tax rates and an $89 ready-to-sign kit.`
     : svc.selling
-      ? `${county.name} County, ${county.state} property tax ${t.verb} for ${t.year} — deadline ${deadlineFor(county)}. We check first, then mail you a ready-to-sign ${t.noun} kit for $89 flat.`
-      : `How to ${t.verb} your ${county.name} County, ${county.state} property taxes — the deadline, the ${county.district} and the evidence. Our ${svc.name} appeal kit opens for the ${svc.servingFrom} season.`;
+      ? `${county.name} County, ${county.state} property tax ${t.verb} for ${t.year}. Deadline: ${deadlineFor(county)}. We check first, then mail a ready-to-sign $89 kit.`
+      : `How to ${t.verb} your ${county.name} County, ${county.state} property taxes: the deadline, the evidence and where to file.`;
   const canonicalUrl = `https://www.taxappealusa.com/counties/${county.slug}`;
   const stateHref = `/${county.state.toLowerCase()}`;
 
@@ -431,11 +434,11 @@ export default function CountyPage({ county, fl, contentRevised, note = null, tx
               Notify me when {county.name} opens
             </a>
           ) : txPreOrder ? (
-            <Link href="/check" style={{ background: C.gold, color: C.navy, padding: "10px 22px", borderRadius: 6, fontSize: 14, fontWeight: 700, textDecoration: "none", fontFamily: "Arial, sans-serif" }}>
+            <Link href="/texas/check" style={{ background: C.gold, color: C.navy, padding: "10px 22px", borderRadius: 6, fontSize: 14, fontWeight: 700, textDecoration: "none", fontFamily: "Arial, sans-serif" }}>
               Check My Home — Free
             </Link>
           ) : svc.selling ? (
-            <Link href="/apply" style={{ background: C.gold, color: C.navy, padding: "10px 22px", borderRadius: 6, fontSize: 14, fontWeight: 700, textDecoration: "none", fontFamily: "Arial, sans-serif" }}>
+            <Link href={`/apply?state=${county.code}`} style={{ background: C.gold, color: C.navy, padding: "10px 22px", borderRadius: 6, fontSize: 14, fontWeight: 700, textDecoration: "none", fontFamily: "Arial, sans-serif" }}>
               Start My {action} — $89
             </Link>
           ) : (
@@ -505,12 +508,12 @@ export default function CountyPage({ county, fl, contentRevised, note = null, tx
             )}
             <div style={{ display: "flex", gap: 14, justifyContent: "center", flexWrap: "wrap" }}>
               {txPreOrder && (
-                <Link href="/check" style={{ background: C.gold, color: C.navy, padding: "16px 36px", borderRadius: 8, fontSize: 16, fontWeight: 700, textDecoration: "none", fontFamily: "Arial,sans-serif" }}>
+                <Link href="/texas/check" style={{ background: C.gold, color: C.navy, padding: "16px 36px", borderRadius: 8, fontSize: 16, fontWeight: 700, textDecoration: "none", fontFamily: "Arial,sans-serif" }}>
                   Check My Home — Free
                 </Link>
               )}
               {sells && !txPreOrder && (
-                <Link href="/apply" style={{ background: C.gold, color: C.navy, padding: "16px 36px", borderRadius: 8, fontSize: 16, fontWeight: 700, textDecoration: "none", fontFamily: "Arial,sans-serif" }}>
+                <Link href={`/apply?state=${county.code}`} style={{ background: C.gold, color: C.navy, padding: "16px 36px", borderRadius: 8, fontSize: 16, fontWeight: 700, textDecoration: "none", fontFamily: "Arial,sans-serif" }}>
                   {tx ? <>Reserve My {action} Kit — $89</> : <>Get My {action} Kit — $89</>}
                 </Link>
               )}
@@ -828,7 +831,7 @@ export default function CountyPage({ county, fl, contentRevised, note = null, tx
                 Notify Me When {county.name} County Opens →
               </a>
             ) : (
-            <Link href={txPreOrder ? "/check" : "/apply"} style={{ background: C.gold, color: C.navy, padding: "18px 44px", borderRadius: 8, fontSize: 18, fontWeight: 700, textDecoration: "none", display: "inline-block", fontFamily: "Arial,sans-serif" }}>
+            <Link href={txPreOrder ? "/texas/check" : `/apply?state=${county.code}`} style={{ background: C.gold, color: C.navy, padding: "18px 44px", borderRadius: 8, fontSize: 18, fontWeight: 700, textDecoration: "none", display: "inline-block", fontFamily: "Arial,sans-serif" }}>
               {txPreOrder ? <>Check My Home — Free →</> : <>Check My {action} — $89 Kit →</>}
             </Link>
             )}
@@ -869,6 +872,8 @@ export default function CountyPage({ county, fl, contentRevised, note = null, tx
             </div>
           </div>
         )}
+
+        {(county.code === "TX" || county.code === "GA") && <CountyLocalFacts county={county} cities={cities} rates={gaRates} />}
 
         {/* STATE LINK */}
         <div style={{ background: C.offWhite, padding: "28px 32px", textAlign: "center", borderTop: "1px solid #E5E3DC" }}>
@@ -1022,8 +1027,19 @@ export async function getStaticProps({ params }) {
   // how a page starts stating things the product cannot back.
   const fl = county.code === "FL" ? await floridaFacts(county) : null;
 
+  // The parts of a Texas or Georgia page that belong to this county alone.
+  let cities = [];
+  let gaRates = null;
+  if (county.code === "TX" || county.code === "GA") {
+    const list = county.code === "TX"
+      ? (await import("../../lib/texasCities")).texasCities
+      : (await import("../../lib/georgiaSuburbs")).georgiaSuburbs;
+    cities = list.filter((c) => c.countySlug === county.slug).map((c) => ({ slug: c.slug, name: c.name })).sort((a, b) => a.name.localeCompare(b.name));
+  }
+  if (county.code === "GA") gaRates = (await import("../../lib/ga/countyRates")).gaCountyRates(county.name);
+
   // Decided at build, like every other date here, so the server and browser render the same text.
   // Texas: what this county can be sold, from the same facts checkout uses (lib/tx/countyOffer.js).
   const txOffer = county.code === "TX" ? txCountyOffer(county.name, { district: county.district }) : null;
-  return { props: { county, fl, contentRevised: COUNTY_CONTENT_REVISED, note: seasonNote(county), txOffer }, ...(county.code === "TX" ? { revalidate: 43200 } : {}) };
+  return { props: { county, fl, contentRevised: COUNTY_CONTENT_REVISED, note: seasonNote(county), txOffer, cities, gaRates }, ...(county.code === "TX" ? { revalidate: 43200 } : {}) };
 }

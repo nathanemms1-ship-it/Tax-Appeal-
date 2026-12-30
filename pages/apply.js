@@ -1789,8 +1789,8 @@ function StepProperty({ data, onChange, onNext, onBack, onUnsupportedState, onCl
         </div>
         <div className="mob-hide">
           <div style={{ background: C.lightBlue, border: `1px solid #C5D3E8`, borderRadius: 12, padding: "22px 24px", marginBottom: 16 }}>
-            <div style={{ fontFamily: "'DM Serif Display', serif", fontSize: 28, color: C.navy, marginBottom: 4 }}>$1,840</div>
-            <div style={{ fontSize: 12, color: C.bodyGray, fontFamily: "'DM Sans', sans-serif" }}>avg. savings per homeowner</div>
+            <div style={{ fontFamily: "'DM Serif Display', serif", fontSize: 28, color: C.navy, marginBottom: 4 }}>$89 flat</div>
+            <div style={{ fontSize: 12, color: C.bodyGray, fontFamily: "'DM Sans', sans-serif" }}>only if we find an appeal can lower your bill</div>
             <div style={{ fontSize: 11, color: C.mutedGray, marginTop: 4, fontFamily: "'DM Sans', sans-serif" }}>Flat fee — we never take a percentage</div>
           </div>
           <div style={{ ...cardStyle, marginBottom: 16 }}>

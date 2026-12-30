@@ -48,7 +48,7 @@ const county = read('pages/counties/[slug].js');
 const city = read('pages/texas/[city].js');
 t('county pages: Texas offer computed at build, rebuilt every 12 hours', /txCountyOffer\(county\.name, \{ district: county\.district \}\)/.test(county) && /county\.code === "TX" \? \{ revalidate: 43200 \}/.test(county));
 t('county pages: no Offer markup, no buy button and a notify signup where we cannot sell', /\.\.\.\(sells \? \{\s*offers:/.test(county) && /txWaiting \? \(/.test(county) && /<SeasonNotice stateCode="TX"/.test(county));
-t('county pages: a reservation county states the date and links the free check', /txPreOrder \? \(\s*<Link href="\/check"/.test(county) && /tx\.heading/.test(county));
+t('county pages: a reservation county states the date and links the free check', /txPreOrder \? \(\s*<Link href="\/texas\/check"/.test(county) && /tx\.heading/.test(county));
 t('city pages read the same offer, for their county', /txOffer: txCountyOffer\(city\.county, \{ district: city\.district \}\)/.test(city) && /<SeasonNotice stateCode="TX" variant="dark" offer=\{tx\} \/>/.test(city));
 t('SeasonNotice sends the county and the reason with the signup', /offer \? \{ county: offer\.county, blockedReason: offer\.blockedReason \}/.test(read('components/SeasonNotice.js')));
 t('the roll section no longer says we "file for you"', !/would not file for you/.test(read('components/CountyRollFacts.js')));

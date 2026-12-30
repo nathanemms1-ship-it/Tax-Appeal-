@@ -5,6 +5,7 @@ import Head from 'next/head';
 import Link from 'next/link';
 import AddressAutocomplete from '../components/AddressAutocomplete';
 import ContactModal from '../components/ContactModal';
+import TexasCheckResult, { CheckLead } from '../components/TexasCheckResult';
 import { getFilingWindowStatus } from '../lib/filingWindows';
 // The waitlist capture asks which state the property is in, rather than
 // assuming Florida. See leadState below.
@@ -183,7 +184,35 @@ function stashConditionIntent() {
   }
 }
 
-export default function CheckPage() {
+/**
+ * ONE CHECK, THREE STATES. 29 Dec 2026. This page was written for Florida and every
+ * Texas and Georgia page linked to it: "All 67 counties", Florida's filing fee, and a
+ * Texas result that crashed. `region` picks the words; /api/check decides the state
+ * from the address, so a Floridian on /texas/check still gets Florida's answer.
+ */
+const REGION_COPY = {
+  ANY: {
+    title: 'Free Property Tax Appeal Check: TX, GA & FL | TaxAppeal USA',
+    description: "See if a property tax appeal would lower your bill before you pay anything. Free, no account. Type your address and we check your county's own records.",
+    canonical: 'https://www.taxappealusa.com/check',
+    h1: 'Is your property tax bill too high?',
+    placeholder: undefined,
+    zip: '76063',
+    coverage: ['Texas, Georgia, Florida', 'We check each county we hold records for'],
+  },
+  TX: {
+    title: 'Free Texas Property Tax Protest Check | TaxAppeal USA',
+    description: "Would a protest lower your Texas property tax bill? Type your address. We compare your home with similar ones on the appraisal district's own roll. Free.",
+    canonical: 'https://www.taxappealusa.com/texas/check',
+    h1: 'Is your Texas home over-appraised?',
+    placeholder: '1200 Main St, Fort Worth',
+    zip: '76063',
+    coverage: ['Your district\u2019s own roll', 'The same numbers the appraisal district uses'],
+  },
+};
+
+export default function CheckPage({ region = 'ANY' }) {
+  const copy = REGION_COPY[region] || REGION_COPY.ANY;
   const [form, setForm] = useState({ street: '', unit: '', zip: '' });
 
   /**
@@ -259,7 +288,7 @@ export default function CheckPage() {
    * the moment it does". It never asked. This field keeps the promise, rather
    * than a ZIP-to-state table we would have to invent.
    */
-  const [leadState, setLeadState] = useState('FL');
+  const [leadState, setLeadState] = useState(region === 'TX' ? 'TX' : 'FL');
   const [emailState, setEmailState] = useState('idle');
   const [contactOpen, setContactOpen] = useState(false);
   // ZIP is disclosed on demand rather than shown by default — see the comment at
@@ -341,7 +370,7 @@ export default function CheckPage() {
         // endpoint again at the property step, for somebody already inside the
         // funnel — blending the two would dilute the top-of-funnel refusal rate
         // with re-checks from people who had already cleared the gate.
-        body: JSON.stringify({ street: street.trim(), zip: zip.trim(), source: 'check' }),
+        body: JSON.stringify({ street: street.trim(), zip: zip.trim(), source: 'check', ...(region === 'TX' && (!zip.trim() || /^(7[5-9]|885)/.test(zip.trim())) ? { state: 'TX' } : {}), ...(override?.county ? { county: override.county } : {}) }),
       });
       const d = await r.json();
       if (!r.ok) throw new Error(d.error || 'Something went wrong.');
@@ -415,6 +444,10 @@ export default function CheckPage() {
   }
 
   const d = state.data;
+  // Which screen the answer belongs to. A county we could not work out is a Texas
+  // question: the picker lists Texas rolls, and Florida answers from its own.
+  const isTexas = !!d && (d.state === 'TX' || d.reason === 'county_unresolved');
+  const isGeorgia = !!d && !d.found && d.state === 'GA';
 
 
   /**
@@ -488,16 +521,20 @@ export default function CheckPage() {
   // is confirmed and there is still time" — instead of the 24 August "your window
   // just opened", which for these eleven counties would not be true.
   const blockedReason = blockedBy === 'county' ? 'fl_county_unconfirmed' : null;
+  // An address outside the states we hold. It used to go in as fl_not_eligible, the
+  // default, which the reminder job never emails: the form promised a note and sent none.
+  const outsideReason = leadState === 'TX' ? 'tx_county_not_open' : null;
   const fmtDay = (dt) => dt.toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
 
   return (
     <>
       <Head>
-        <title>Will a property tax appeal actually save you money? — Free check | TaxAppeal USA</title>
-        <meta
-          name="description"
-          content="Most Florida homeowners cannot save money by appealing their property taxes, because Save Our Homes already caps their assessment. Check your property free, using the county's own records."
-        />
+        <title>{copy.title}</title>
+        <meta name="description" content={copy.description} />
+        <link rel="canonical" href={copy.canonical} key="canonical" />
+        <meta property="og:title" content={copy.title} key="og:title" />
+        <meta property="og:description" content={copy.description} key="og:description" />
+        <meta property="og:url" content={copy.canonical} key="og:url" />
       </Head>
 
       <main style={{ fontFamily: 'DM Sans, sans-serif', background: C.bg, minHeight: '100vh', color: C.darkNavy }}>
@@ -598,7 +635,7 @@ export default function CheckPage() {
             concept that needs a definition below the box.
           */}
           <h1 style={{ fontFamily: '"DM Serif Display", serif', fontSize: 'clamp(1.85rem, 6.4vw, 2.5rem)', lineHeight: 1.14, margin: '0 0 14px', textWrap: 'balance' }}>
-            Is your property tax bill too high?
+            {copy.h1}
           </h1>
 
           <p style={{ fontSize: 'clamp(16px, 4.2vw, 18px)', lineHeight: 1.55, color: C.body, margin: '0 0 20px' }}>
@@ -658,6 +695,8 @@ export default function CheckPage() {
                   // so the unit box is cleared rather than left to compose onto it.
                   onSelect={(s) => { setForm({ street: s.street || '', unit: '', zip: s.zip || '' }); setZipOpen(false); setUnitOpen(false); }}
                 zip={form.zip}
+                stateCode={region === 'TX' ? 'TX' : null}
+                placeholder={copy.placeholder}
                 colors={C}
                 style={{ flex: '1 1 100%' }}
               />
@@ -701,7 +740,7 @@ export default function CheckPage() {
                   id="ta-check-zip"
                   value={form.zip}
                   onChange={set('zip')}
-                  placeholder="33064"
+                  placeholder={copy.zip}
                   inputMode="numeric"
                   autoComplete="postal-code"
                   autoCorrect="off"
@@ -758,8 +797,8 @@ export default function CheckPage() {
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginBottom: 26 }}>
             {[
               ['$89 flat', 'Never a percentage of your savings'],
-              ['All 67 counties', "We hold every Florida county's roll"],
-              ['We say no', "About 4 in 10 homes can't be helped"],
+              copy.coverage,
+              ['We say no', "If an appeal won't lower your bill, we tell you"],
             ].map(([head, sub]) => (
               <div key={head} style={{ flex: '1 1 190px', background: C.white, border: `1px solid ${C.border}`, borderRadius: 10, padding: '13px 15px' }}>
                 <div style={{ fontSize: 14, fontWeight: 700, color: C.darkNavy }}>{head}</div>
@@ -777,9 +816,9 @@ export default function CheckPage() {
             down. It is shown only before a check has run — once there is a verdict on
             screen the verdict carries its own pricing.
           */}
-          {!d && (
+          {!d && region !== 'TX' && (
             <p style={{ fontSize: 14.5, color: C.body, lineHeight: 1.6, marginBottom: 34 }}>
-              Separately, your county charges its own filing fee — <strong style={{ color: C.darkNavy }}>$15
+              In Florida, your county also charges its own filing fee — <strong style={{ color: C.darkNavy }}>$15
               to $50</strong>, set by the county, not by us — which you pay to the county with a cheque in
               your kit&rsquo;s envelope. It is not part of our $89. The county keeps that fee either way,
               which is why we tell you whether an appeal can lower your bill before you pay.
@@ -802,7 +841,27 @@ export default function CheckPage() {
             invites the homeowner to re-check an address that was never wrong.
             The heading follows the reason; the capture form is the same.
           */}
-          {d && !d.found && (d.reason === 'outside_coverage' || d.reason === 'not_covered') && (
+          {isTexas && (
+            <TexasCheckResult
+              d={d}
+              address={[composedStreet(form), form.zip].filter(Boolean).join(', ')}
+              onCounty={(county) => runCheck(null, { county })}
+              onPick={(c) => { setForm({ street: c.street || '', unit: '', zip: c.zip || '' }); runCheck(null, { street: c.street || c.full, zip: c.zip || '', county: c.county || d.county }); }}
+            />
+          )}
+
+          {isGeorgia && (
+            <div style={{ background: C.white, border: `1px solid ${C.border}`, borderRadius: 12, padding: 24 }}>
+              <h2 style={{ fontSize: 20, margin: '0 0 8px' }}>{d.applyHref ? 'Check your Georgia home' : `Georgia reservations open ${d.opensOn}`}</h2>
+              <p style={{ color: C.body, lineHeight: 1.6, margin: '0 0 16px' }}>{d.message}</p>
+              {d.applyHref
+                ? <Link href={d.applyHref} style={{ display: 'inline-block', background: C.navy, color: C.white, padding: '14px 26px', borderRadius: 8, fontSize: 16, fontWeight: 600, textDecoration: 'none' }}>Check my Georgia home →</Link>
+                : <CheckLead state="GA" county={d.county} address={[composedStreet(form), form.zip].filter(Boolean).join(', ')} label="Remind me" promise="the day Georgia reservations open." />}
+              <p style={{ fontSize: 14, color: C.muted, margin: '14px 0 0' }}>See <Link href="/georgia" style={{ color: C.navy }}>how Georgia appeals work</Link>.</p>
+            </div>
+          )}
+
+          {d && !isTexas && !isGeorgia && !d.found && (d.reason === 'outside_coverage' || d.reason === 'not_covered') && (
             <div style={{ background: C.white, border: `1px solid ${C.border}`, borderRadius: 12, padding: 24 }}>
               <h2 style={{ fontSize: 20, margin: '0 0 8px' }}>
                 {d.reason === 'not_covered'
@@ -815,7 +874,7 @@ export default function CheckPage() {
                   Done. We&rsquo;ll email you the day reservations open.
                 </p>
               ) : (
-                <form onSubmit={joinList} style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                <form onSubmit={(e) => joinList(e, outsideReason)} style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
                   <input
                     type="email"
                     value={email}
@@ -884,7 +943,7 @@ export default function CheckPage() {
             retrieval at 12 — the honest number to show is however many came back, and
             to say plainly what to do when it is not enough.
           */}
-          {d && !d.found && d.reason === 'ambiguous' && (
+          {d && !isTexas && !d.found && d.reason === 'ambiguous' && (
             <div style={{ background: C.white, border: `1px solid ${C.border}`, borderRadius: 12, padding: 24 }}>
               <h2 style={{ fontSize: 20, margin: '0 0 8px' }}>Which one is yours?</h2>
               <p style={{ color: C.body, lineHeight: 1.6, margin: 0 }}>
@@ -939,7 +998,7 @@ export default function CheckPage() {
           )}
 
           {/* A genuine miss inside Florida. */}
-          {d && !d.found && d.reason !== 'outside_coverage' && d.reason !== 'not_covered' && d.reason !== 'ambiguous' && (
+          {d && !isTexas && !isGeorgia && !d.found && d.reason !== 'outside_coverage' && d.reason !== 'not_covered' && d.reason !== 'ambiguous' && (
             <div style={{ background: C.white, border: `1px solid ${C.border}`, borderRadius: 12, padding: 24 }}>
               <h2 style={{ fontSize: 20, margin: '0 0 8px' }}>We couldn&rsquo;t find that property</h2>
               <p style={{ color: C.body, lineHeight: 1.6, margin: 0 }}>{d.message}</p>
@@ -1074,7 +1133,7 @@ export default function CheckPage() {
           )}
 
           {/* ── Result ───────────────────────────────────────────────────── */}
-          {d && d.found && (
+          {d && d.found && !isTexas && (
             <>
               {/* Verdict. The refusal gets the same prominence as the good news —
                   it is the more useful answer and the reason to trust the other one.

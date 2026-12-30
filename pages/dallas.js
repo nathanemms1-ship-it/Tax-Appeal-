@@ -19,12 +19,12 @@ const faqs = [["How do I protest my Dallas property taxes?",`File a formal prote
 export default function Dallas() {
   const router = useRouter();
   const [openFaq, setOpenFaq] = useState(null);
-  const go = () => router.push('/apply');
+  const go = () => router.push('/texas/check');
 
   return (
     <>
       <Head>
-        <title>Dallas Property Tax Protest Service | File for $89 | TaxAppeal USA</title>
+        <title>Dallas, TX Property Tax Protest | $89 Kit | TaxAppeal</title>
         <meta name="description" content="Protest your Dallas property taxes for $89 flat. We check whether a protest will lower your bill first, then mail you a ready-to-sign DCAD protest kit." />
         <link rel="canonical" href="https://www.taxappealusa.com/dallas" key="canonical" />
         <meta property="og:title" content="Dallas Property Tax Protest — $89 Flat Fee | TaxAppeal USA" key="og:title" />
@@ -69,7 +69,7 @@ export default function Dallas() {
             <div style={{fontSize:9,textTransform:"uppercase",letterSpacing:"1.5px",color:C.mutedGray}}>Property Tax Dispute</div>
           </div>
         </a>
-        <button className="btn-primary" style={{padding:"10px 22px",fontSize:14}} onClick={go}>Start my protest →</button>
+        <button className="btn-primary" style={{padding:"10px 22px",fontSize:14}} onClick={go}>Check my home free →</button>
       </div>
 
 
@@ -96,7 +96,7 @@ export default function Dallas() {
               </div>
             ))}
           </div>
-          <button className="btn-primary" style={{background:C.gold,color:C.darkNavy,fontSize:17,padding:"18px 44px"}} onClick={go}>Start My Dallas Protest — $89 →</button>
+          <button className="btn-primary" style={{background:C.gold,color:C.darkNavy,fontSize:17,padding:"18px 44px"}} onClick={go}>Check My Dallas Home — Free →</button>
           <div style={{fontSize:13,color:"#5A7A9F",marginTop:12}}>Takes about 4 minutes. We check first: if a protest won&rsquo;t lower your bill, we tell you and don&rsquo;t sell you one.</div>
         </div>
       </section>
@@ -192,7 +192,7 @@ export default function Dallas() {
       <section style={{background:C.navy,padding:"64px 40px",textAlign:"center"}}>
         <h2 style={{fontFamily:"'DM Serif Display',serif",fontSize:34,color:C.white,marginBottom:12}}>Ready to protest your Dallas property taxes?</h2>
         <p style={{fontSize:16,color:C.mutedGray,marginBottom:28}}>Join Dallas homeowners saving money every year. $89 flat — no hidden fees, no percentage cuts.</p>
-        <button className="btn-primary" style={{background:C.gold,color:C.darkNavy,fontSize:17,padding:"18px 44px"}} onClick={go}>Start My Dallas Protest — $89 →</button>
+        <button className="btn-primary" style={{background:C.gold,color:C.darkNavy,fontSize:17,padding:"18px 44px"}} onClick={go}>Check My Dallas Home — Free →</button>
       </section>
 
       <footer style={{background:C.darkNavy,padding:"24px 40px",display:"flex",justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",gap:12}}>

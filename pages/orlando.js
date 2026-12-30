@@ -87,14 +87,14 @@ export default function Orlando({ vabFee, allIn, payableTo, windowOpenISO, windo
     const days = Math.ceil((windowOpen - today) / (1000*60*60*24));
     return (
       <div style={barStyle}>
-        🔒 Reserve your Orange County kit now — TRIM notices start arriving in {days} days. We check again when values are published and refund you in full if the case is gone. <a href="/apply" style={{ color: C.darkNavy, textDecoration: 'underline', marginLeft: 6, fontWeight: 700 }}>Get started →</a>
+        🔒 Reserve your Orange County kit now — TRIM notices start arriving in {days} days. We check again when values are published and refund you in full if the case is gone. <a href="/apply?state=FL" style={{ color: C.darkNavy, textDecoration: 'underline', marginLeft: 6, fontWeight: 700 }}>Get started →</a>
       </div>
     );
   }
   if (today >= windowOpen && today <= windowClose) {
     return (
       <div style={barStyle}>
-        🚨 Florida's filing window is open — get your petition kit in time to meet your county's 25-day deadline. <a href="/apply" style={{ color: C.darkNavy, textDecoration: 'underline', marginLeft: 6, fontWeight: 700 }}>Get started →</a>
+        🚨 Florida's filing window is open — get your petition kit in time to meet your county's 25-day deadline. <a href="/apply?state=FL" style={{ color: C.darkNavy, textDecoration: 'underline', marginLeft: 6, fontWeight: 700 }}>Get started →</a>
       </div>
     );
   }

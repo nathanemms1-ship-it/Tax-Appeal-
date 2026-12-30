@@ -10,12 +10,12 @@ const faqs = [["How do I appeal my Atlanta property taxes?","File a formal appea
 export default function Atlanta() {
   const router = useRouter();
   const [openFaq, setOpenFaq] = useState(null);
-  const go = () => router.push('/apply');
+  const go = () => router.push('/apply?state=GA');
 
   return (
     <>
       <Head>
-        <title>Atlanta Property Tax Appeal Service | File for $89 | TaxAppeal USA</title>
+        <title>Atlanta, GA Property Tax Appeal | $89 Kit | TaxAppeal</title>
         <meta name="description" content="Appeal your Atlanta property taxes for $89 flat. We check whether an appeal will lower your Fulton County bill first, then mail you a ready-to-sign kit." />
         <link rel="canonical" href="https://www.taxappealusa.com/atlanta" key="canonical" />
         <meta property="og:title" content="Atlanta Property Tax Appeal — $89 Flat Fee | TaxAppeal USA" key="og:title" />
@@ -69,7 +69,7 @@ export default function Atlanta() {
               </div>
             ))}
           </div>
-          <button className="btn-primary" style={{background:C.gold,color:C.darkNavy,fontSize:17,padding:"18px 44px"}} onClick={go}>Start My Atlanta Appeal — $89 →</button>
+          <button className="btn-primary" style={{background:C.gold,color:C.darkNavy,fontSize:17,padding:"18px 44px"}} onClick={go}>Check My Atlanta Home →</button>
           <div style={{fontSize:13,color:"#5A7A9F",marginTop:12}}>Takes about 4 minutes. We check first: if an appeal won&rsquo;t lower your bill, we tell you and don&rsquo;t sell you one.</div>
         </div>
       </section>
@@ -131,7 +131,7 @@ export default function Atlanta() {
             <div style={{background:C.white,border:`1.5px solid ${C.border}`,borderRadius:12,padding:24}}>
               <div style={{fontSize:12,textTransform:"uppercase",letterSpacing:"1px",color:C.mutedGray,marginBottom:12}}>Typical Atlanta Firm</div>
               <div style={{fontFamily:"'DM Serif Display',serif",fontSize:28,color:C.red,marginBottom:8}}>25-40% of savings</div>
-              <p style={{fontSize:14,color:C.bodyGray,lineHeight:1.7,marginBottom:16}}>On a $1,840 reduction, that's $644 in fees — every year.</p>
+              <p style={{fontSize:14,color:C.bodyGray,lineHeight:1.7,marginBottom:16}}>At 35%, a $1,000 saving costs you $350 in fees.</p>
               {["Contingency fee, often charged every year","The fee grows with your saving","A share of your saving goes to the firm"].map(item => (
                 <div key={item} style={{display:"flex",alignItems:"center",gap:8,marginBottom:8,fontSize:13,color:C.red}}>✗ {item}</div>
               ))}
@@ -139,7 +139,7 @@ export default function Atlanta() {
             <div style={{background:C.navy,borderRadius:12,padding:24}}>
               <div style={{fontSize:12,textTransform:"uppercase",letterSpacing:"1px",color:C.gold,marginBottom:12}}>TaxAppeal USA</div>
               <div style={{fontFamily:"'DM Serif Display',serif",fontSize:28,color:C.gold,marginBottom:8}}>$89 flat. Period.</div>
-              <p style={{fontSize:14,color:C.mutedGray,lineHeight:1.7,marginBottom:16}}>Pay $89 once and keep every dollar of your $1,840 savings. No annual fees.</p>
+              <p style={{fontSize:14,color:C.mutedGray,lineHeight:1.7,marginBottom:16}}>Pay $89 once and keep the whole saving. No annual fees.</p>
               {["One-time $89 fee","We check your bill before you pay","Keep 100% of your savings","Form, evidence and a pre-addressed envelope, mailed to you"].map(item => (
                 <div key={item} style={{display:"flex",alignItems:"center",gap:8,marginBottom:8,fontSize:13,color:C.gold}}>✓ {item}</div>
               ))}
@@ -165,7 +165,7 @@ export default function Atlanta() {
       <section style={{background:C.navy,padding:"64px 40px",textAlign:"center"}}>
         <h2 style={{fontFamily:"'DM Serif Display',serif",fontSize:34,color:C.white,marginBottom:12}}>Ready to appeal your Atlanta property taxes?</h2>
         <p style={{fontSize:16,color:C.mutedGray,marginBottom:28}}>Join Atlanta homeowners saving money every year. $89 flat — no hidden fees, no percentage cuts.</p>
-        <button className="btn-primary" style={{background:C.gold,color:C.darkNavy,fontSize:17,padding:"18px 44px"}} onClick={go}>Start My Atlanta Appeal — $89 →</button>
+        <button className="btn-primary" style={{background:C.gold,color:C.darkNavy,fontSize:17,padding:"18px 44px"}} onClick={go}>Check My Atlanta Home →</button>
       </section>
 
       <footer style={{background:C.darkNavy,padding:"24px 40px",display:"flex",justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",gap:12}}>

@@ -98,11 +98,10 @@ export default function TexasProtestDeadline({ taxYear, floorIso, floorLong, flo
   // or may 17" is the query this page exists to answer, and it answers it in the H1,
   // the hero and the meta description.
   // deadline-literal-ok: the query being targeted, answered on the page itself
-  const title = `Texas Property Tax Protest Deadline ${taxYear} — Is It May 15 or May 17? | TaxAppeal USA`;
+  const title = `Texas Property Tax Protest Deadline ${taxYear}: May 15 or 17?`;
   const description =
     `The ${taxYear} Texas protest deadline is ${floorUS}, not ${rawUS} — ${rawUS} is a Saturday and ` +
-    `Tax Code § 1.06 moves it to the next business day. Or 30 days after your appraisal ` +
-    `district mails your notice, whichever is later. Per-district mailing dates inside.`;
+    `it moves to Monday. Or 30 days after your notice, if later.`;
 
   return (
     <>
@@ -167,7 +166,7 @@ export default function TexasProtestDeadline({ taxYear, floorIso, floorLong, flo
             <div style={{ fontSize: 9, textTransform: 'uppercase', letterSpacing: '1.5px', color: C.mutedGray }}>Property Tax Dispute</div>
           </div>
         </a>
-        <Link href="/apply"><button className="btn-primary">Start my protest →</button></Link>
+        <Link href="/texas/check"><button className="btn-primary">Check my home free →</button></Link>
       </div>
 
       <Breadcrumb
@@ -216,7 +215,7 @@ export default function TexasProtestDeadline({ taxYear, floorIso, floorLong, flo
             </div>
           </div>
 
-          <Link href="/apply"><button className="btn-gold">Start my Texas protest — $89 →</button></Link>
+          <Link href="/texas/check"><button className="btn-gold">Check my Texas home free →</button></Link>
         </div>
       </section>
 
@@ -495,7 +494,7 @@ export default function TexasProtestDeadline({ taxYear, floorIso, floorLong, flo
               <p style={{ color: '#A9BCD4', maxWidth: 520, margin: '0 auto 26px' }}>
                 We check whether a protest can actually lower your bill before you pay anything.
               </p>
-              <Link href="/apply"><button className="btn-gold">Start my protest — $89 →</button></Link>
+              <Link href="/texas/check"><button className="btn-gold">Check my home free →</button></Link>
               <div style={{ marginTop: 20, fontSize: 13.5 }}>
                 <a href="/texas" style={{ color: C.gold, textDecoration: 'none' }}>
                   All {txCountyCount} Texas counties →

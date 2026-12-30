@@ -8,10 +8,10 @@ const faqs=[["What is the Augusta GA property tax appeal deadline?","45 days fro
 export default function Augusta(){
   const router=useRouter();
   const [openFaq,setOpenFaq]=useState(null);
-  const go=()=>router.push('/apply');
+  const go=()=>router.push('/apply?state=GA');
   return(<>
     <Head>
-      <title>Augusta Georgia Property Tax Appeal | $89 Flat | TaxAppeal USA</title>
+      <title>Augusta, GA Property Tax Appeal | $89 Kit | TaxAppeal</title>
       <meta name="description" content="Appeal your Augusta Georgia property taxes for $89 flat. We check first, then mail you a ready-to-sign Richmond County appeal kit. You sign and mail it." />
       <link rel="canonical" href="https://www.taxappealusa.com/augusta" key="canonical" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@type":"FAQPage","mainEntity":faqs.map(([q,a])=>({"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}}))})}} />
@@ -33,7 +33,7 @@ export default function Augusta(){
             <div key={l} style={{background:C.darkNavy,borderRadius:10,padding:"16px",textAlign:"center"}}><div style={{fontFamily:"'DM Serif Display',serif",fontSize:n.length>8?14:28,color:C.gold}}>{n}</div><div style={{fontSize:11,color:"#5A7A9F",marginTop:4}}>{l}</div></div>
           ))}
         </div>
-        <button className="btn-p" style={{background:C.gold,color:C.darkNavy,fontSize:17,padding:"18px 44px"}} onClick={go}>Start My Augusta Appeal — $89 →</button>
+        <button className="btn-p" style={{background:C.gold,color:C.darkNavy,fontSize:17,padding:"18px 44px"}} onClick={go}>Check My Augusta Home →</button>
         <div style={{fontSize:13,color:"#5A7A9F",marginTop:12}}>Cited under O.C.G.A. §48-5-311.</div>
       </div>
     </section>

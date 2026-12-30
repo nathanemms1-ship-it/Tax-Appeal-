@@ -54,9 +54,12 @@ import { DEFAULT_MILLAGE } from '../../lib/dor/qualify';
 import { isFloridaZip, LOADED_COUNTY_NAMES, LOADED_COUNTIES } from '../../lib/dor/coverage';
 // Texas routing. See the ROUTING block below — findParcel needs a cadId and the
 // Census geocoder is what supplies it, via the county name.
-import { coveredCadFromName, isCovered, LOADED_CADS } from '../../lib/tx/coverage';
+import { coveredCadFromName, isCovered, isTexasZip, LOADED_CADS } from '../../lib/tx/coverage';
 import { resolveCounty } from './resolve-county';
 import { txLookupAndQualify, txOutcomeFor } from '../../lib/tx/lookup';
+import { countiesForStreet } from '../../lib/tx/parcels';
+import { txCountyOffer } from '../../lib/tx/countyOffer';
+import { seasonDates } from '../../lib/season';
 import { getFilingWindowStatus } from '../../lib/filingWindows';
 import { recordCheckOutcome } from '../../lib/recordCheck';
 /**
@@ -101,6 +104,21 @@ import { isFlCountySupported } from '../../lib/flVabAddresses';
 function countyName(parcel) {
   const no = Number(parcel?.coNo);
   return Number.isFinite(no) ? LOADED_COUNTIES[no] || null : null;
+}
+
+/**
+ * GEORGIA HAS NO ROLL WE CAN CHECK AGAINST, so this page cannot give a verdict.
+ * What it can give is the date, and from that date the link that starts the kit.
+ * Computed, because "your season is closed" was a literal here and would have been
+ * false from the day Georgia reservations open. 29 Dec 2026.
+ */
+function georgiaAnswer(county, now = new Date()) {
+  const s = seasonDates('GA', now);
+  const open = !!s.preOrder && now.getTime() >= s.preOrder.getTime();
+  const where = county ? `${county} County, Georgia` : 'Georgia';
+  return open
+    ? { applyHref: '/apply?state=GA', message: `Your home is in ${where}. Georgia checks run in our kit form: we ask for the value on your assessment notice, compare it with recent sales of similar homes, and tell you whether an appeal would lower your bill before you pay.` }
+    : { opensOn: s.preOrderText, message: `Your home is in ${where}. Georgia reservations open ${s.preOrderText}. Your deadline will be 45 days from the date printed on your assessment notice, so nothing is due yet. Leave your email and we'll write the day reservations open.` };
 }
 
 export default async function handler(req, res) {
@@ -213,10 +231,24 @@ export default async function handler(req, res) {
     // centroid offered a county, which one, so we can ask rather than hunt.
     let couldNotPlace = false;
     let suggestedCounty = null;
+    let suggestedCounties = [];
+    const saysTexas = String(b.state || '').toUpperCase() === 'TX' || isTexasZip(zip)
+      || /\b(TX|Texas)\b/i.test(`${street || ''} ${city || ''}`);
 
     if (!(zip && isFloridaZip(zip))) {
       let place = null;
-      try {
+      /*
+        OUR OWN ROLL FIRST, FOR AN ADDRESS THAT SAYS IT IS IN TEXAS. 29 Dec 2026.
+        A house found on exactly one roll, with its ZIP or city agreeing, is better
+        evidence than a geocoder and answers in well under a second. Anything less
+        certain goes to the geocoder as before, and is only ever OFFERED below.
+      */
+      let onRoll = null;
+      if (saysTexas && !askedCad) {
+        onRoll = await countiesForStreet(street, { city, zip });
+        if (onRoll.confident) place = { found: true, state: 'TX', county: onRoll.counties[0], source: 'roll' };
+      }
+      if (!place) try {
         place = await resolveCounty({ street, city, zip });
       } catch (e) {
         // A geocoder outage must not become "your house does not exist". Fall
@@ -319,6 +351,8 @@ export default async function handler(req, res) {
             ...tx,
             state: 'TX',
             county: tx.county || txCounty,
+            // What we may promise in this county today, from the same rule the county pages use.
+            offer: txCountyOffer(tx.county || txCounty),
             /**
              * The window travels with the verdict so the page never has to ask
              * a second question to know what the visitor may do next. Closed is
@@ -340,6 +374,7 @@ export default async function handler(req, res) {
             reason: 'not_covered',
             state: 'TX',
             county: txCounty,
+            offer: txCountyOffer(txCounty),
             message: `We do not yet hold the appraisal roll for ${txCounty} County, Texas, so we cannot check this property. Tell us your email and we will let you know the moment we do.`,
           });
         }
@@ -347,6 +382,10 @@ export default async function handler(req, res) {
         // Placed nowhere. Not the same as placed outside coverage -- see the
         // county_unresolved answer below, which this flag reaches.
         couldNotPlace = true;
+        // The geocoder missed. If a roll we hold has this house, offer that county.
+        if (!onRoll) onRoll = await countiesForStreet(street, { city, zip });
+        suggestedCounties = onRoll.counties.slice(0, 4);
+        suggestedCounty = suggestedCounties.length === 1 ? suggestedCounties[0] : null;
       } else if (place.found && place.county && !place.state) {
         /**
          * A ZIP-CENTROID MATCH. WE HAVE A COUNTY AND WE MUST NOT ACT ON IT ALONE.
@@ -386,7 +425,10 @@ export default async function handler(req, res) {
           found: false,
           reason: 'outside_coverage',
           state: place.state,
-          message: 'Your state\'s season is closed right now, so we can\'t sell a kit today. Tell us your state and we\'ll email you the day reservations open, with time to spare before the deadline.',
+          county: place.county,
+          ...(place.state === 'GA' ? georgiaAnswer(place.county) : {
+            message: 'Your state\'s season is closed right now, so we can\'t sell a kit today. Tell us your state and we\'ll email you the day reservations open, with time to spare before the deadline.',
+          }),
         });
       }
     }
@@ -426,7 +468,19 @@ export default async function handler(req, res) {
      * of the offered counties is theirs, and the screen still takes their state
      * and their email. We lose no lead by asking first.
      */
-    if (couldNotPlace && !askedCad) {
+    /*
+      WHO GETS ASKED FOR A TEXAS COUNTY. 29 Dec 2026. This asked everyone the
+      geocoder missed, Floridians and Georgians included. Now: a Georgia ZIP gets
+      Georgia's answer, and an address with no ZIP and nothing Texan about it goes
+      on to the Florida roll, which is what it always did before 2 Oct.
+    */
+    if (couldNotPlace && !askedCad && !saysTexas && !suggestedCounty && !suggestedCounties.length
+        && (/^(30|31|39[89])/.test(String(zip || '')) || /\b(GA|Georgia)\b/i.test(`${street} ${city || ''}`))) {
+      await recordCheckOutcome({ outcome: 'outside_coverage', source });
+      return res.status(200).json({ found: false, reason: 'outside_coverage', state: 'GA', county: null, ...georgiaAnswer(null) });
+    }
+    const askForCounty = saysTexas || !!suggestedCounty || suggestedCounties.length > 0 || !!zip;
+    if (couldNotPlace && !askedCad && askForCounty) {
       await recordCheckOutcome({ outcome: 'county_unresolved', source, county: suggestedCounty });
       return res.status(200).json({
         found: false,
@@ -435,7 +489,11 @@ export default async function handler(req, res) {
         // Present when the ZIP centroid produced one. The screen pre-selects it
         // and asks for a confirmation rather than making the owner search.
         suggestedCounty,
-        message: suggestedCounty
+        suggestedCounties,
+        message: suggestedCounties.length
+          ? 'We found this street address on the roll for '
+            + `${suggestedCounties.map((c) => `${c} County`).join(' and ')}. Confirm the county and we will check it.`
+          : suggestedCounty
           ? `This address looks like it is in ${suggestedCounty} County, but we worked that out `
             + 'from the ZIP code rather than the street, and some ZIPs cross a county line. '
             + 'Confirm the county and we will search that district\'s roll.'

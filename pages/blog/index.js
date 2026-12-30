@@ -60,7 +60,7 @@ export default function BlogIndex() {
             <div style={{ fontSize: 9, textTransform: "uppercase", letterSpacing: "1.5px", color: C.mutedGray }}>Property Tax Dispute</div>
           </div>
         </a>
-        <button className="btn-primary" onClick={() => router.push('/apply')}>Check your property →</button>
+        <button className="btn-primary" onClick={() => router.push('/check')}>Check your property →</button>
       </div>
 
       {/* Hero */}
@@ -111,7 +111,7 @@ export default function BlogIndex() {
       <section style={{ background: C.navy, padding: "56px 40px", textAlign: "center" }}>
         <h2 style={{ fontFamily: "'DM Serif Display', serif", fontSize: 30, color: C.white, marginBottom: 12 }}>Ready to check your property tax bill?</h2>
         <p style={{ fontSize: 15, color: C.mutedGray, marginBottom: 24 }}>We check first. If an appeal will lower your bill, we mail you a ready-to-sign kit for $89 flat. You sign it and mail it, and you keep 100% of your savings.</p>
-        <button className="btn-primary" style={{ background: C.gold, color: C.darkNavy, fontSize: 16, padding: "16px 40px" }} onClick={() => router.push('/apply')}>
+        <button className="btn-primary" style={{ background: C.gold, color: C.darkNavy, fontSize: 16, padding: "16px 40px" }} onClick={() => router.push('/check')}>
           Check your property — free
         </button>
       </section>
