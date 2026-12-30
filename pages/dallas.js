@@ -191,7 +191,7 @@ export default function Dallas() {
 
       <section style={{background:C.navy,padding:"64px 40px",textAlign:"center"}}>
         <h2 style={{fontFamily:"'DM Serif Display',serif",fontSize:34,color:C.white,marginBottom:12}}>Ready to protest your Dallas property taxes?</h2>
-        <p style={{fontSize:16,color:C.mutedGray,marginBottom:28}}>Join Dallas homeowners saving money every year. $89 flat — no hidden fees, no percentage cuts.</p>
+        <p style={{fontSize:16,color:C.mutedGray,marginBottom:28}}>See whether it would lower your Dallas bill. $89 flat — no hidden fees, no percentage cuts.</p>
         <button className="btn-primary" style={{background:C.gold,color:C.darkNavy,fontSize:17,padding:"18px 44px"}} onClick={go}>Check My Dallas Home — Free →</button>
       </section>
 

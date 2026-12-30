@@ -63,6 +63,8 @@ t('one county has the house and its ZIP agrees: use it', r.confident && r.counti
 r = pickCounties([lelo, other], { typed, place: '', zip5: '' });
 t('two counties and no ZIP or city: ask', !r.confident && r.counties.length === 2);
 r = pickCounties([other], { typed, place: 'Mansfield', zip5: '76063' });
-t('the only match is in another city: ask, never assume', !r.confident);
+t('the only match has a ZIP from another part of the state: never suggest it', !r.confident && r.counties.length === 0);
+r = pickCounties([{ ...lelo, situs_zip: null, situs_city: null }], { typed, place: '', zip5: '76063' });
+t('the only match has no ZIP or city on the roll: ask, never assume', !r.confident && r.counties.join() === 'Tarrant');
 console.log(`verify-tx-check-screen: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

@@ -198,6 +198,18 @@ const REGION_COPY = {
     h1: 'Is your property tax bill too high?',
     placeholder: undefined,
     zip: '76063',
+    why: [
+      'Texas, Georgia and Florida all have rules that can hold the value you are taxed on below what your home would sell for. In Florida that rule is called Save Our Homes.',
+      'When that is true of your home, arguing that it is worth less may not lower your bill. You are already being taxed on the smaller number.',
+      'So we check first, for free. If an appeal would not help, we tell you and do not sell you one.',
+    ],
+    steps: [
+      ['1', 'We read your county record', 'Your value, any cap on it, and how similar homes nearby compare.'],
+      ['2', 'We mail you the kit', 'Your state\u2019s official form filled in, your evidence, a one-page checklist and a return envelope addressed to the right office.'],
+      ['3', 'You sign it, not us', 'You sign it in ink and send it in your name. We do not file it, and we never appear as your representative.'],
+      ['4', 'You mail it, early', 'Mail it as soon as it arrives. In Florida, add your own cheque for the county filing fee; Florida counts receipt, not postmark.'],
+    ],
+    fee: 'Never a percentage of your savings. In Florida the county also charges its own filing fee ($15\u2013$50), which you pay to the county and which is not refundable. Texas and Georgia charge nothing to file this way.',
     coverage: ['Texas, Georgia, Florida', 'We check each county we hold records for'],
   },
   TX: {
@@ -207,6 +219,18 @@ const REGION_COPY = {
     h1: 'Is your Texas home over-appraised?',
     placeholder: '1200 Main St, Fort Worth',
     zip: '76063',
+    why: [
+      'Texas limits how fast the taxed value of your homestead can rise: 10% a year. After a few years that figure can sit well below what the district says your home is worth.',
+      'When that is true of your home, a lower market value may not lower your bill this year. You are already being taxed on the smaller number.',
+      'So we check your district\u2019s own roll first, for free. If a protest would not help, we tell you and do not sell you one.',
+    ],
+    steps: [
+      ['1', 'We read your district\u2019s roll', 'Your market value, your homestead cap, and how similar homes nearby are valued per square foot.'],
+      ['2', 'We mail you the kit', 'Form 50-132 filled in, your evidence, a one-page checklist and a return envelope addressed to your appraisal district.'],
+      ['3', 'You sign it, not us', 'You sign it in ink and send it in your name. We do not file it, and we never appear as your representative.'],
+      ['4', 'You mail it, early', 'Mail it as soon as it arrives. The deadline is in mid-May, or 30 days after your notice was mailed if that is later.'],
+    ],
+    fee: 'Never a percentage of your savings. Texas charges nothing to file a protest.',
     coverage: ['Your district\u2019s own roll', 'The same numbers the appraisal district uses'],
   },
 };
@@ -214,6 +238,9 @@ const REGION_COPY = {
 export default function CheckPage({ region = 'ANY' }) {
   const copy = REGION_COPY[region] || REGION_COPY.ANY;
   const [form, setForm] = useState({ street: '', unit: '', zip: '' });
+  // A picked Texas suggestion already names its county. Many Texas rolls carry no ZIP,
+  // so without this the visitor was asked to confirm what they had just chosen.
+  const [picked, setPicked] = useState(null);
 
   /**
    * ZIP carried from the landing page, so a Florida visitor types it once.
@@ -348,6 +375,7 @@ export default function CheckPage({ region = 'ANY' }) {
     // unit box must not be composed onto it — see composedStreet.
     const street = override?.street != null ? override.street : composedStreet(form);
     const zip = (override?.zip ?? form.zip) || '';
+    const county = override?.county || (!override && picked && picked.street === form.street ? picked.county : null);
     /*
      * ZIP WAS REQUIRED HERE AND NOTHING SAID SO.
      *
@@ -370,7 +398,7 @@ export default function CheckPage({ region = 'ANY' }) {
         // endpoint again at the property step, for somebody already inside the
         // funnel — blending the two would dilute the top-of-funnel refusal rate
         // with re-checks from people who had already cleared the gate.
-        body: JSON.stringify({ street: street.trim(), zip: zip.trim(), source: 'check', ...(region === 'TX' && (!zip.trim() || /^(7[5-9]|885)/.test(zip.trim())) ? { state: 'TX' } : {}), ...(override?.county ? { county: override.county } : {}) }),
+        body: JSON.stringify({ street: street.trim(), zip: zip.trim(), source: 'check', ...(region === 'TX' && (!zip.trim() || /^(7[5-9]|885)/.test(zip.trim())) ? { state: 'TX' } : {}), ...(county ? { county, state: 'TX' } : {}) }),
       });
       const d = await r.json();
       if (!r.ok) throw new Error(d.error || 'Something went wrong.');
@@ -693,7 +721,7 @@ export default function CheckPage({ region = 'ANY' }) {
                 onChange={(v) => setForm((f) => ({ ...f, street: v }))}
                 // The roll's own PHY_ADDR1 already carries the unit for these buildings,
                   // so the unit box is cleared rather than left to compose onto it.
-                  onSelect={(s) => { setForm({ street: s.street || '', unit: '', zip: s.zip || '' }); setZipOpen(false); setUnitOpen(false); }}
+                  onSelect={(s) => { setPicked(s.state === 'TX' && s.county ? { street: s.street, county: s.county } : null); setForm({ street: s.street || '', unit: '', zip: s.zip || '' }); setZipOpen(false); setUnitOpen(false); }}
                 zip={form.zip}
                 stateCode={region === 'TX' ? 'TX' : null}
                 placeholder={copy.placeholder}
@@ -1735,22 +1763,9 @@ export default function CheckPage({ region = 'ANY' }) {
               <h2 style={{ fontFamily: '"DM Serif Display", serif', fontSize: 'clamp(1.25rem, 4.6vw, 1.5rem)', margin: '0 0 10px' }}>
                 Why we sometimes say no
               </h2>
-              <p style={{ fontSize: 15, color: C.body, lineHeight: 1.65, margin: '0 0 12px' }}>
-                Florida has a rule called Save Our Homes. It limits how fast the taxable value
-                of your home can climb — and after a few years that figure is often well below
-                what the house would actually sell for.
-              </p>
-              <p style={{ fontSize: 15, color: C.body, lineHeight: 1.65, margin: '0 0 12px' }}>
-                When that is true of your home, arguing that it is worth less than the county
-                thinks will not lower your bill. You are already being taxed on the smaller
-                number. Winning changes nothing.
-              </p>
-              <p style={{ fontSize: 15, color: C.body, lineHeight: 1.65, margin: 0 }}>
-                That is about 4 in 10 Florida homes. Every other company will take their money
-                and file anyway, because finding out requires the county&rsquo;s own roll and no
-                data provider sells it. <strong style={{ color: C.darkNavy }}>We hold the roll,
-                so we can tell you in about twenty seconds, for free, and send you away.</strong>
-              </p>
+              {copy.why.map((text, i) => (
+                <p key={i} style={{ fontSize: 15, color: C.bodyGray, lineHeight: 1.65, margin: i === copy.why.length - 1 ? 0 : '0 0 12px' }}>{text}</p>
+              ))}
             </div>
           )}
 
@@ -1764,16 +1779,7 @@ export default function CheckPage({ region = 'ANY' }) {
                 for nothing but an address.
               </p>
 
-              {[
-                ['1', 'We read your county record',
-                  'Your assessed value, your Save Our Homes cap, and comparable sales from the same roll your county assessed you from.'],
-                ['2', 'We mail you the kit',
-                  'The DR-486 filled in, your evidence, a one-page checklist and a return envelope addressed to your Value Adjustment Board. A PDF copy of the full kit is also emailed to you the same day.'],
-                ['3', 'You sign it, not us',
-                  'Florida law requires the owner to sign. You sign it in ink and send it in your name. We do not file it, and we never appear before the Board as your representative.'],
-                ['4', 'You mail it, early',
-                  'Put your own cheque for the county filing fee in the envelope and mail it the day the kit arrives, or hand-deliver it. Florida counts receipt, not postmark. Close to the deadline we email the kit as a PDF only.'],
-              ].map(([n, head, body]) => (
+              {copy.steps.map(([n, head, body]) => (
                 <div key={n} style={{ display: 'flex', gap: 14, marginBottom: 18 }}>
                   <div style={{ flexShrink: 0, width: 30, height: 30, borderRadius: '50%', background: C.navy, color: C.white, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14, fontWeight: 700 }}>{n}</div>
                   <div>
@@ -1785,10 +1791,7 @@ export default function CheckPage({ region = 'ANY' }) {
 
               <p style={{ fontSize: 14, color: C.body, lineHeight: 1.6, background: C.white, border: `1px solid ${C.border}`, borderRadius: 10, padding: '14px 16px', margin: '22px 0 0' }}>
                 <strong style={{ color: C.darkNavy }}>Flat $89 for your kit.</strong>{' '}
-                Your county&rsquo;s own filing fee (set by the county, $15–$50) is paid by you, to the
-                county, and is not part of the $89. Never a percentage of your savings. The county&rsquo;s
-                fee is not refundable, which is why we check whether an appeal can lower your bill
-                before you pay rather than after.
+                {copy.fee}
               </p>
             </div>
           )}
@@ -1801,7 +1804,7 @@ export default function CheckPage({ region = 'ANY' }) {
             step: 'check',
             address: [composedStreet(form), form.zip].filter(Boolean).join(', '),
             county: LOADED_COUNTIES[Number(d?.parcel?.coNo)] || '',
-            state: 'FL',
+            state: region === 'TX' || isTexas ? 'TX' : isGeorgia ? 'GA' : leadState,
           }}
         />
       </main>

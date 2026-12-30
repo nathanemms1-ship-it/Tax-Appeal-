@@ -260,7 +260,7 @@ body{font-family:'DM Sans',sans-serif;background:${C.bg};color:${C.darkNavy};}
 
 <section style={{background:C.navy,padding:"64px 40px",textAlign:"center"}}>
 <h2 style={{fontFamily:"'DM Serif Display',serif",fontSize:34,color:C.white,marginBottom:12}}>Ready to appeal your Miami property taxes?</h2>
-<p style={{fontSize:16,color:C.mutedGray,marginBottom:8}}>Join Miami homeowners saving money every year.</p>
+<p style={{fontSize:16,color:C.mutedGray,marginBottom:8}}>See whether it would lower your Miami bill.</p>
 <p style={{fontSize:14,color:"#5A7A9F",marginBottom:28}}>$89 for your kit. The $15 Miami-Dade VAB fee is paid by you, to the county, with a cheque in the envelope.</p>
 <button className="btn-primary" style={{background:C.gold,color:C.darkNavy,fontSize:17,padding:"18px 44px"}} onClick={go}>Start My Miami Appeal — $89 →</button>
 </section>
